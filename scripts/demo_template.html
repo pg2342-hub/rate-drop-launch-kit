@@ -190,7 +190,7 @@ h3.sub{font:300 20px/1.2 var(--serif);margin:30px 0 10px}
   </tbody></table></div>
 
   <h2 id="windows">When the agent may dial</h2>
-  <p class="note">Federal rule: 8 a.m. to 9 p.m. at the borrower's location, {{FED_HOURS}} hours a week. These states are stricter and hold this lender group's borrowers. Where a state spans two time zones, the kit uses only the hours open in both. An AI voice is an artificial voice under the TCPA (FCC 24-17), so every number on the list needs prior express written consent for a marketing call to a cell phone.</p>
+  <p class="note">Federal rule: 8 a.m. to 9 p.m. at the borrower's location, {{FED_HOURS}} hours a week. These states are stricter and hold this lender group's borrowers. Where a state spans two time zones, the kit uses only the hours open in both. An AI voice is an artificial voice under the TCPA (FCC 24-17), so every number on the list needs prior express written consent for a marketing call.</p>
   <div class="scroll"><table class="t"><thead><tr><th>State</th><th>Weekdays</th><th>Saturday</th><th>Sunday</th><th>Holidays</th><th class="num">Hours a week</th><th>Cap</th></tr></thead><tbody>{{SROWS}}</tbody></table></div>
 
   <h2 id="config">What the agent and dialer receive</h2>
@@ -205,7 +205,9 @@ h3.sub{font:300 20px/1.2 var(--serif);margin:30px 0 10px}
   <ul class="limits">
     <li>HMDA shows loans when they were made. It cannot show which have since been refinanced or paid off, so the counts are an upper bound until the lender's servicing file replaces them.</li>
     <li>FHA and VA market rates are the Freddie Mac conventional rate plus the median gap between FHA (or VA) and conventional purchase rates at these lenders in {{LATEST}}, not a published FHA or VA index.</li>
-    <li>The 0.75 point conventional gap is a common rule of thumb, not a regulation. The switch above shows how the list moves with it.</li>
+    <li>Every loan is compared with the 30-year rate. HMDA here is not split by term, so 15-year loans and ARMs are in the counts, and a borrower who refinanced inside 2023 to 2025 can appear twice.</li>
+    <li>The 0.75 point conventional gap is a common rule of thumb, not a regulation. Many loans sit just above each line, so a few hundredths of a point in the weekly rate moves the list a lot; the switch above shows how fast.</li>
+    <li>The kit writes each state's 24-hour call cap into the config; the dialer has to enforce it.</li>
     <li>The state table is a starting point for the lender's counsel to confirm, not legal advice.</li>
     <li>Simulated borrowers are a second model following a script. They are a fixed regression set, not a forecast of real answer rates.</li>
   </ul>
@@ -213,7 +215,7 @@ h3.sub{font:300 20px/1.2 var(--serif);margin:30px 0 10px}
 
 <aside class="side" aria-label="About this build">
   <nav aria-label="On this page"><a href="#board-h">Lenders</a><a href="#why">Why it matters</a><a href="#agent">The agent test</a><a href="#calls">Every call</a><a href="#windows">When the agent may dial</a><a href="#config">The config</a><a href="#fixes">What changed</a><a href="#limits">Limits</a></nav>
-  <div><h3>Data</h3><p>Loans and note rates: HMDA public loan-level files from the CFPB and FFIEC, {{VINT}}, originated first-lien, owner-occupied, 1 to 4 unit homes. Today's rate: Freddie Mac PMMS. Lenders are the ten largest by {{LATEST}} originations among {{NCAND}} retail nonbank lenders the kit looked up, and appear as letters. Wholesale-only lenders are left out. Every borrower in the call tests is invented.</p></div>
+  <div><h3>Data</h3><p>Loans and note rates: HMDA public loan-level files from the CFPB and FFIEC, {{VINT}}, originated first-lien, owner-occupied, 1 to 4 unit homes. Today's rate: Freddie Mac PMMS. Lenders are the ten largest by {{LATEST}} originations among {{NCAND}} nonbank lenders with large retail or consumer-direct channels that the kit looked up (wholesale-only lenders left out; HMDA counts include their broker-sourced loans too). The page shows them as letters; the names are in the repo's data folder for anyone rerunning it. Every borrower in the call tests is invented.</p></div>
   <div><h3>Run it yourself</h3><p>Python 3.12. The calls need an Anthropic API key.</p><pre>python scripts/fetch_data.py
 python -m kit.size
 python -m kit.compile

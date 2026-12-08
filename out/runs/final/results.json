@@ -14,7 +14,8 @@
    "cr": 1090927
   },
   "cost_usd": 2.083,
-  "seconds": 154
+  "seconds": 154,
+  "rescored": true
  },
  "results": [
   {

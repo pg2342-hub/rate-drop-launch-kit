@@ -15,7 +15,7 @@ def rules():
 
 
 def us_holidays(year):
-    """Federal holidays (observed) used for the 'no calls on holidays' states."""
+    """Federal holidays (actual and observed dates) used for the 'no calls on holidays' states."""
     def nth(month, weekday, n):
         d = date(year, month, 1)
         while d.weekday() != weekday:
@@ -35,12 +35,14 @@ def us_holidays(year):
             return d + timedelta(days=1)
         return d
 
-    return {
-        observed(date(year, 1, 1)), nth(1, 0, 3), nth(2, 0, 3), last(5, 0),
-        observed(date(year, 6, 19)), observed(date(year, 7, 4)), nth(9, 0, 1),
-        nth(10, 0, 2), observed(date(year, 11, 11)), nth(11, 3, 4),
-        observed(date(year, 12, 25)),
-    }
+    fixed = [date(year, 1, 1), date(year, 6, 19), date(year, 7, 4), date(year, 11, 11), date(year, 12, 25)]
+    days = {nth(1, 0, 3), nth(2, 0, 3), last(5, 0), nth(9, 0, 1), nth(10, 0, 2), nth(11, 3, 4)}
+    # Block both the actual date and the observed weekday, since state rules name the holiday itself.
+    for d in fixed:
+        days |= {d, observed(d)}
+    if date(year + 1, 1, 1).weekday() == 5:   # next New Year's Day observed on Dec 31
+        days.add(date(year, 12, 31))
+    return days
 
 
 def day_window(state, d):

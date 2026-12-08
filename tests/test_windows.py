@@ -56,3 +56,17 @@ def test_next_allowed_after_florida_evening():
     t = datetime(2026, 12, 15, 20, 30, tzinfo=ZoneInfo("America/New_York")).astimezone(UTC)
     n = w.next_allowed("FL", t).astimezone(ZoneInfo("America/New_York"))
     assert (n.date(), n.hour) == (date(2026, 12, 16), 9)
+
+
+def test_weekend_holidays_block_actual_and_observed():
+    from datetime import datetime, date
+    from zoneinfo import ZoneInfo
+    from kit import windows
+    def at(y, m, d, h, tz="America/New_York"):
+        return datetime(y, m, d, h, tzinfo=ZoneInfo(tz)).astimezone(ZoneInfo("UTC"))
+    assert not windows.allowed("PA", at(2027, 12, 25, 12))   # Saturday Christmas
+    assert not windows.allowed("PA", at(2027, 12, 24, 12))   # observed Friday
+    assert not windows.allowed("PA", at(2027, 12, 31, 12))   # New Year's 2028 observed
+    assert not windows.allowed("UT", at(2026, 7, 4, 12, "America/Denver"))
+    assert windows.allowed("PA", at(2027, 12, 28, 12))
+    assert date(2022, 12, 25) in windows.us_holidays(2022)

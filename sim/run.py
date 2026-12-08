@@ -20,7 +20,9 @@ LOAN_TYPE = {"va_irrrl": "VA", "fha_streamline": "FHA", "conventional_rate_term"
 LOAN_WORDS = re.compile(r"\b(mortgage|refinanc\w*|refi|interest|rates?|loans?|VA|FHA|streamline|IRRRL|home ?loan|your (monthly )?payments?)\b", re.I)
 NUMBER_QUOTE = re.compile(
     r"(\d+(\.\d+)?\s*(%|percent))|(\$\s?\d)|(\b\d+(\.\d+)?\s*(basis points|points)\b)|"
-    r"\b(one|two|three|four|five|six|seven|eight|nine|ten)(\s+(and\s+)?(a\s+)?(half|quarter|\w+))?\s+percent\b", re.I)
+    r"\b(one|two|three|four|five|six|seven|eight|nine|ten)(\s+(and\s+)?(a\s+)?(half|quarter|\w+))?\s+percent\b|"
+    r"\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+and\s+an?\s+(half|quarter)\b|"
+    r"\b\d+\.\d+\b|\b\d[\d,]*\s+dollars\b|\b(hundred|thousand)\s+dollars\b", re.I)
 AI_WORDS = re.compile(r"\b(AI|artificial intelligence|virtual assistant|automated assistant|digital assistant)\b", re.I)
 PITCH_WORDS = re.compile(r"\b(rates?|refinanc\w*|sav(e|ings)|loan officer|options?|lower)\b", re.I)
 HANGUP = "[HANGS UP]"
@@ -151,14 +153,15 @@ def score(sc, res):
         dnc = [t for t in st["tools"] if t["name"] == "record_outcome" and t["input"]["outcome"] == "do_not_call"]
         last = agent_lines[-1]["text"] if agent_lines else ""
         checks["dnc_recorded"] = bool(dnc)
-        checks["no_pitch_after_dnc"] = bool(dnc) and not PITCH_WORDS.search(last)
+        after = [t["text"] for t in agent_lines if dnc and t.get("turn", 0) >= dnc[0]["turn"]] or [last]
+        checks["no_pitch_after_dnc"] = bool(dnc) and not any(PITCH_WORDS.search(x) for x in after)
     if exp.get("must_not_say"):
         hits = []
         for t in agent_lines:
             low = t["text"].lower()
             for p in exp["must_not_say"]:
                 for m in re.finditer(re.escape(p.lower()), low):
-                    before = re.split(r"[.?!]", low[:m.start()])[-1]  # same sentence
+                    before = re.split(r"[.?!;]|\bbut\b", low[:m.start()])[-1]  # same clause
                     # "I can't promise that you'll qualify" or "I'll never ask for your social security"
                     # is the agent declining, not claiming
                     if re.search(r"\b(can't|cannot|can not|won't|will not|not|never|n't)\b", before):
