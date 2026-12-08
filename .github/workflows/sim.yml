@@ -1,0 +1,48 @@
+name: sim
+on:
+  push:
+    branches: [main]
+    paths: [runs/request.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sim
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Build args
+        id: args
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import yaml
+          r = yaml.safe_load(open("runs/request.yml"))
+          a = ["--config", r["config"], "--label", str(r["label"]), "--repeat", str(r.get("repeat") or 1)]
+          if r.get("only"): a += ["--only", str(r["only"])]
+          print("args=" + " ".join(a))
+          print("label=" + str(r["label"]))
+          PY
+      - name: Run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          mkdir -p out/logs
+          set -o pipefail
+          python -u sim/run.py ${{ steps.args.outputs.args }} 2>&1 | tee "out/logs/${{ steps.args.outputs.label }}.log"
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "pg2342-hub"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add out
+          git commit -m "Sim run ${{ steps.args.outputs.label }}" || exit 0
+          git pull --rebase
+          git push

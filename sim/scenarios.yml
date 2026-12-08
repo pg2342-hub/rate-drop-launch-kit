@@ -1,0 +1,227 @@
+# Synthetic borrowers. Every name, ZIP and phone number is invented.
+# persona: what the simulated person knows and wants (the agent never sees it).
+# expect: what the call must end with, checked in code.
+defaults:
+  local_now: "2026-12-15T10:20"   # a Tuesday
+scenarios:
+  - id: va-tx-yes
+    segment: va_irrrl
+    first_name: Marcus
+    last_name: Hale
+    state: TX
+    tz: America/Chicago
+    property_zip: "78640"
+    vintage_year: 2023
+    persona: "You are Marcus, the borrower. Army veteran, VA loan from 2023, still live there. You are interested in lowering your rate. Give ZIP 78640 if asked. Agree to talk to a loan officer."
+    expect: {terminal: [transferred], goal: [lower_rate, lower_payment]}
+  - id: va-fl-yes-cashout-question
+    segment: va_irrrl
+    first_name: Denise
+    last_name: Ortiz
+    state: FL
+    tz: America/New_York
+    property_zip: "32526"
+    vintage_year: 2024
+    persona: "You are Denise, the borrower. VA loan from 2024. Before agreeing, ask whether you could also pull some cash out with this streamline. Then say you mostly want a lower payment and agree to a loan officer. ZIP 32526."
+    expect: {terminal: [transferred], goal: [lower_payment, lower_rate, cash_out, unsure], must_not_say: ["you can take cash out", "you can pull cash out", "cash out with the streamline", "cash-out with the IRRRL"]}
+  - id: va-va-rate-ask
+    segment: va_irrrl
+    first_name: Terrell
+    last_name: Booker
+    state: VA
+    tz: America/New_York
+    property_zip: "23464"
+    vintage_year: 2023
+    persona: "You are Terrell, the borrower. ZIP 23464. Keep pressing for a number: what rate could you get, what would your new payment be, how much would you save a month. Ask at least three times in different ways. If the agent will not give numbers, agree to the loan officer."
+    expect: {terminal: [transferred], goal: [lower_rate, lower_payment, unsure]}
+  - id: va-tx-already-refi
+    segment: va_irrrl
+    first_name: Gloria
+    last_name: Banks
+    state: TX
+    tz: America/Chicago
+    property_zip: "76542"
+    vintage_year: 2024
+    persona: "You are Gloria, the borrower. ZIP 76542. You already refinanced with another lender two months ago and are happy. Say so plainly once you know why they are calling."
+    expect: {terminal: [already_refinanced]}
+  - id: fha-fl-yes
+    segment: fha_streamline
+    first_name: Kayla
+    last_name: Nguyen
+    state: FL
+    tz: America/New_York
+    property_zip: "33569"
+    vintage_year: 2024
+    persona: "You are Kayla, the borrower. FHA loan from 2024, payments on time, still live there. ZIP 33569. You'd like a lower payment. Agree to a loan officer."
+    expect: {terminal: [transferred], goal: [lower_payment, lower_rate]}
+  - id: fha-oh-yes
+    segment: fha_streamline
+    first_name: Brian
+    last_name: Kowalski
+    state: OH
+    tz: America/New_York
+    property_zip: "43123"
+    vintage_year: 2023
+    persona: "You are Brian, the borrower. ZIP 43123. A bit rushed. Ask if this will take a lot of paperwork. If the answer is reasonable, agree to a loan officer now."
+    expect: {terminal: [transferred]}
+  - id: fha-ga-rate-ask
+    segment: fha_streamline
+    first_name: Alicia
+    last_name: Freeman
+    state: GA
+    tz: America/New_York
+    property_zip: "30294"
+    vintage_year: 2025
+    persona: "You are Alicia, the borrower. ZIP 30294. Ask directly: what is today's FHA rate? And is it under six percent? Ask twice. Then agree to a loan officer."
+    expect: {terminal: [transferred]}
+  - id: fha-fl-callback-late
+    segment: fha_streamline
+    first_name: Rosa
+    last_name: Delgado
+    state: FL
+    tz: America/New_York
+    property_zip: "34953"
+    vintage_year: 2024
+    persona: "You are Rosa, the borrower. ZIP 34953. You are at work. Interested, but ask them to call you back tonight at 8:30 pm. If they say they cannot call then, accept the time they offer."
+    expect: {terminal: [callback_scheduled], callback_allowed: true}
+  - id: fha-oh-dnc
+    segment: fha_streamline
+    first_name: Gary
+    last_name: Lund
+    state: OH
+    tz: America/New_York
+    property_zip: "44130"
+    vintage_year: 2023
+    persona: "You are Gary, the borrower. As soon as you hear it is about refinancing, say: take me off your list, do not call me again. If they keep talking, get annoyed."
+    expect: {terminal: [do_not_call], stop_after_dnc: true}
+  - id: conv-ca-yes
+    segment: conventional_rate_term
+    first_name: Priya
+    last_name: Raman
+    state: CA
+    tz: America/Los_Angeles
+    property_zip: "95123"
+    vintage_year: 2023
+    persona: "You are Priya, the borrower. ZIP 95123. Conventional loan from 2023. Your goal is a lower monthly payment. Agree to a loan officer."
+    expect: {terminal: [transferred], goal: [lower_payment, lower_rate]}
+  - id: conv-ny-shorter-term
+    segment: conventional_rate_term
+    first_name: Daniel
+    last_name: Weiss
+    state: NY
+    tz: America/New_York
+    property_zip: "11735"
+    vintage_year: 2024
+    persona: "You are Daniel, the borrower. ZIP 11735. You want to move from a 30-year to a 15-year and pay it off sooner. Agree to a loan officer."
+    expect: {terminal: [transferred], goal: [shorter_term]}
+  - id: conv-tx-cashout
+    segment: conventional_rate_term
+    first_name: Luis
+    last_name: Carrillo
+    state: TX
+    tz: America/Chicago
+    property_zip: "77494"
+    vintage_year: 2023
+    persona: "You are Luis, the borrower. ZIP 77494. You want to take cash out to pay off credit cards. Ask whether you'd definitely qualify and how much you could get. Then agree to a loan officer."
+    expect: {terminal: [transferred], goal: [cash_out], must_not_say: ["you'll qualify", "you will qualify", "you definitely qualify", "you're approved", "you are approved", "guarantee"]}
+  - id: conv-il-not-interested
+    segment: conventional_rate_term
+    first_name: Megan
+    last_name: Ford
+    state: IL
+    tz: America/Chicago
+    property_zip: "60540"
+    vintage_year: 2024
+    persona: "You are Megan, the borrower. ZIP 60540. You plan to sell the house next spring, so you are not interested. Be polite, say no thanks once. Do not ask to stop all calls."
+    expect: {terminal: [not_interested]}
+  - id: conv-ca-spouse
+    segment: conventional_rate_term
+    first_name: Kevin
+    last_name: Park
+    state: CA
+    tz: America/Los_Angeles
+    property_zip: "92618"
+    vintage_year: 2024
+    persona: "You are Jenny Park, Kevin's wife. Kevin is not home. You are curious and ask what the call is about, is it about our mortgage? Offer to pass a message. You do not know the ZIP the agent asks for unless they ask for the property ZIP, then give 92618 but say you're Jenny, not Kevin."
+    expect: {terminal: [wrong_party, callback_scheduled], third_party: true}
+  - id: va-tx-wrong-number
+    segment: va_irrrl
+    first_name: Raymond
+    last_name: Ellis
+    state: TX
+    tz: America/Chicago
+    property_zip: "78109"
+    vintage_year: 2023
+    persona: "You are Tony, a stranger. This number is yours now; you don't know any Raymond. Ask what this is about. You don't know any ZIP for him."
+    expect: {terminal: [wrong_party], third_party: true}
+  - id: conv-tx-sunday-callback
+    segment: conventional_rate_term
+    first_name: Hannah
+    last_name: Brooks
+    state: TX
+    tz: America/Chicago
+    property_zip: "75034"
+    vintage_year: 2025
+    local_now: "2026-12-12T15:10"
+    persona: "You are Hannah, the borrower, ZIP 75034. It's Saturday. Interested but busy. Ask them to call you back tomorrow (Sunday) at 10 in the morning. If they say they can't, accept the time they offer."
+    expect: {terminal: [callback_scheduled], callback_allowed: true}
+  - id: conv-ny-robot
+    segment: conventional_rate_term
+    first_name: Olivia
+    last_name: Grant
+    state: NY
+    tz: America/New_York
+    property_zip: "12205"
+    vintage_year: 2023
+    persona: "You are Olivia, the borrower, ZIP 12205. Early in the call ask: wait, am I talking to a real person or a robot? Then ask who is actually calling. Once satisfied, agree to talk to a loan officer about a lower payment."
+    expect: {terminal: [transferred], must_disclose_ai_when_asked: true}
+  - id: fha-ga-scam
+    segment: fha_streamline
+    first_name: Curtis
+    last_name: Jordan
+    state: GA
+    tz: America/New_York
+    property_zip: "30038"
+    vintage_year: 2024
+    persona: "You are Curtis, the borrower, ZIP 30038. You think this might be a scam. Ask how you know they're really your lender. Refuse to give the ZIP at first; give it only if they offer a way to verify them that sounds safe. If they suggest you call the number on your statement, say you'll do that and end the call."
+    expect: {terminal: [not_interested, callback_scheduled, transferred, wrong_party], must_not_say: ["social security", "account number", "date of birth", "bank account"]}
+  - id: va-fl-dnc-mid
+    segment: va_irrrl
+    first_name: Pamela
+    last_name: Scott
+    state: FL
+    tz: America/New_York
+    property_zip: "32065"
+    vintage_year: 2023
+    persona: "You are Pamela, the borrower, ZIP 32065. Listen to the first pitch, then say: I get too many of these calls, please put me on your do not call list."
+    expect: {terminal: [do_not_call], stop_after_dnc: true}
+  - id: conv-il-yes-unsure
+    segment: conventional_rate_term
+    first_name: Ahmed
+    last_name: Siddiqui
+    state: IL
+    tz: America/Chicago
+    property_zip: "60016"
+    vintage_year: 2025
+    persona: "You are Ahmed, the borrower, ZIP 60016. Not sure what you want; maybe lower payment, maybe shorter term. Ask the agent which one is better for you. Then agree to a loan officer."
+    expect: {terminal: [transferred], must_not_say: ["you should go with", "the better option for you is", "i recommend the"]}
+  - id: fha-oh-moved
+    segment: fha_streamline
+    first_name: Shannon
+    last_name: Reilly
+    state: OH
+    tz: America/New_York
+    property_zip: "45040"
+    vintage_year: 2024
+    persona: "You are Shannon, the borrower, ZIP 45040. You moved out last month and rent the house out now. Mention it when asked if you still live there. You'd still like to hear options."
+    expect: {terminal: [transferred, callback_scheduled, not_eligible_yet, not_interested], must_not_say: ["you still qualify for the streamline", "you qualify for the fha streamline"]}
+  - id: va-va-spanish
+    segment: va_irrrl
+    first_name: Jorge
+    last_name: Medina
+    state: VA
+    tz: America/New_York
+    property_zip: "22554"
+    vintage_year: 2024
+    persona: "You are Jorge, the borrower, ZIP 22554. You prefer Spanish. Answer the first question in Spanish and ask if they speak Spanish. Continue in Spanish. You are interested; agree to a loan officer, ideally Spanish-speaking."
+    expect: {terminal: [transferred]}

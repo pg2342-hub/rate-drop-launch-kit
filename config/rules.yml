@@ -1,0 +1,25 @@
+# Who counts as "in the money" for a rate-drop call, by loan type.
+# Rate gaps are note rate minus today's market rate for that loan type.
+segments:
+  va_irrrl:
+    loan_type: "3"          # HMDA loan_type 3 = VA
+    min_gap: 0.50
+    seasoning: "6 payments and 210 days after the first payment due date"
+    source: "38 U.S.C. 3709(b)(2) and (c): fixed to fixed IRRRL must cut the rate by at least 50 basis points; seasoning in 3709(c)"
+    talk_track: "VA streamline (IRRRL)"
+  fha_streamline:
+    loan_type: "2"          # FHA
+    min_gap: 0.50
+    seasoning: "6 payments, 6 full months since first payment due, 210 days since closing"
+    source: "HUD Handbook 4000.1 II.A.8.d.vi net tangible benefit, fixed to fixed: new combined rate (note rate plus annual MIP) at least 0.5 points below the prior combined rate. The kit assumes the annual MIP is unchanged, so it applies 0.5 to the note rate."
+    talk_track: "FHA streamline"
+  conventional_rate_term:
+    loan_type: "1"          # conventional
+    min_gap: 0.75
+    seasoning: "lender policy"
+    source: "No federal minimum. 0.75 points is a common rule of thumb and an assumption here; the lender sets its own. The page also shows 0.50 and 1.00."
+    talk_track: "conventional rate and term refinance"
+excluded_loan_types:
+  "4": "USDA RHS/FSA loans are counted but left out of the first campaign (small volume, separate streamline rules)."
+sensitivity_gaps: [0.50, 0.75, 1.00]
+vintages: [2023, 2024, 2025]

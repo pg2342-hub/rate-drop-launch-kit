@@ -1,0 +1,91 @@
+# When an AI voice agent may place a refinance call, by the borrower's state.
+# Default is the federal rule. States listed here are stricter.
+# Hours are local time, [start, end) in 24h clock. "none" = no calls that day.
+# Source for the state table: ReadyMode "State Calling Rules" chart (Sept 2024),
+# a public vendor summary, with statute cites for the call caps. It is a starting
+# table for the lender's counsel to confirm, not legal advice.
+federal:
+  hours: [8, 21]
+  source: "47 CFR 64.1200(c)(1): no telephone solicitation before 8 a.m. or after 9 p.m. at the called party's location"
+consent:
+  rule: "AI-generated voices count as an artificial voice under the TCPA (FCC 24-17, declaratory ruling, Feb 8 2024). A marketing call such as a refinance offer to a cell phone needs prior express written consent."
+  require: written
+states:
+  AL: {mon_sat: [8, 20], sun: none, holidays: none}
+  CT: {all: [9, 20]}
+  FL: {all: [8, 20], cap_24h: 3, cap_source: "Fla. Stat. 501.616"}
+  IL: {weekday: [8, 21], sat: [9, 21], sun: [8, 21]}
+  KY: {all: [10, 21]}
+  LA: {mon_sat: [8, 20], sun: none, holidays: none}
+  MD: {all: [8, 20], cap_24h: 3, cap_source: "Md. Code, Com. Law 14-4502"}
+  MA: {all: [8, 20]}
+  MI: {all: [9, 21]}
+  MN: {all: [9, 21]}
+  MS: {mon_sat: [8, 20], sun: none, holidays: none}
+  NV: {all: [9, 20]}
+  NM: {all: [9, 21]}
+  OK: {all: [8, 20], cap_24h: 3, cap_source: "15 Okla. Stat. 775C.4", holidays: [8, 20]}
+  PA: {all: [8, 21], holidays: none}
+  RI: {weekday: [9, 18], sat: [10, 17], sun: none, holidays: none}
+  SD: {mon_sat: [9, 21], sun: none}
+  TX: {mon_sat: [9, 21], sun: [12, 21]}
+  UT: {mon_sat: [8, 21], sun: none, holidays: none}
+  WA: {all: [8, 20]}
+  WY: {all: [8, 20]}
+# Time zones per state. Where a state spans zones, the kit uses the window
+# that is open in every zone of the state (the strictest reading).
+tz:
+  AL: [America/Chicago]
+  AK: [America/Anchorage]
+  AZ: [America/Phoenix]
+  AR: [America/Chicago]
+  CA: [America/Los_Angeles]
+  CO: [America/Denver]
+  CT: [America/New_York]
+  DE: [America/New_York]
+  DC: [America/New_York]
+  FL: [America/New_York, America/Chicago]
+  GA: [America/New_York]
+  HI: [Pacific/Honolulu]
+  ID: [America/Boise, America/Los_Angeles]
+  IL: [America/Chicago]
+  IN: [America/Indiana/Indianapolis, America/Chicago]
+  IA: [America/Chicago]
+  KS: [America/Chicago, America/Denver]
+  KY: [America/New_York, America/Chicago]
+  LA: [America/Chicago]
+  ME: [America/New_York]
+  MD: [America/New_York]
+  MA: [America/New_York]
+  MI: [America/Detroit, America/Chicago]
+  MN: [America/Chicago]
+  MS: [America/Chicago]
+  MO: [America/Chicago]
+  MT: [America/Denver]
+  NE: [America/Chicago, America/Denver]
+  NV: [America/Los_Angeles]
+  NH: [America/New_York]
+  NJ: [America/New_York]
+  NM: [America/Denver]
+  NY: [America/New_York]
+  NC: [America/New_York]
+  ND: [America/Chicago, America/Denver]
+  OH: [America/New_York]
+  OK: [America/Chicago]
+  OR: [America/Los_Angeles, America/Boise]
+  PA: [America/New_York]
+  PR: [America/Puerto_Rico]
+  RI: [America/New_York]
+  SC: [America/New_York]
+  SD: [America/Chicago, America/Denver]
+  TN: [America/Chicago, America/New_York]
+  TX: [America/Chicago, America/Denver]
+  UT: [America/Denver]
+  VT: [America/New_York]
+  VA: [America/New_York]
+  WA: [America/Los_Angeles]
+  WV: [America/New_York]
+  WI: [America/Chicago]
+  WY: [America/Denver]
+  GU: [Pacific/Guam]
+  VI: [America/St_Thomas]
