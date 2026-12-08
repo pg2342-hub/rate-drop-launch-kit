@@ -1,0 +1,332 @@
+{
+ "summary": {
+  "label": "smoke1",
+  "model": "claude-opus-5-5",
+  "repeat": 1,
+  "cases": 3,
+  "passed_calls": 2,
+  "calls": 3,
+  "cases_passing_all_runs": 2,
+  "usage": {
+   "in": 3038,
+   "out": 2458,
+   "cw": 8703,
+   "cr": 31019
+  },
+  "cost_usd": 0.111,
+  "seconds": 20
+ },
+ "results": [
+  {
+   "id": "va-tx-yes",
+   "ended": "transferred",
+   "state": {
+    "tools": [
+     {
+      "turn": 2,
+      "name": "confirm_identity",
+      "input": {
+       "zip_given": "78640"
+      }
+     },
+     {
+      "turn": 4,
+      "name": "warm_transfer",
+      "input": {
+       "segment": "va_irrrl",
+       "state": "TX",
+       "loan_type": "VA",
+       "vintage_year": 2023,
+       "borrower_goal": "lower_rate",
+       "identity_confirmed": true,
+       "notes": "Marcus Hale confirmed his identity by property ZIP 78640. He still lives in the home and still has the VA loan from 2023. He wants a lower rate and agreed to talk with a loan officer about a VA IRRRL. I gave him no rates or numbers."
+      }
+     }
+    ],
+    "agent_turn": 4,
+    "identity": true,
+    "identity_turn": 2,
+    "transfer": {
+     "segment": "va_irrrl",
+     "state": "TX",
+     "loan_type": "VA",
+     "vintage_year": 2023,
+     "borrower_goal": "lower_rate",
+     "identity_confirmed": true,
+     "notes": "Marcus Hale confirmed his identity by property ZIP 78640. He still lives in the home and still has the VA loan from 2023. He wants a lower rate and agreed to talk with a loan officer about a VA IRRRL. I gave him no rates or numbers."
+    },
+    "terminal": "transferred"
+   },
+   "transcript": [
+    {
+     "who": "borrower",
+     "text": "Hello?"
+    },
+    {
+     "who": "agent",
+     "text": "Hi, I'm an AI assistant calling for Example Home Lending. Am I speaking with Marcus?",
+     "turn": 0,
+     "identity_before": false
+    },
+    {
+     "who": "borrower",
+     "text": "Yeah, this is Marcus. What's this about?"
+    },
+    {
+     "who": "agent",
+     "text": "Thanks, Marcus. Before I go on, I just need to confirm I have the right person. Could you tell me the ZIP code of your property?",
+     "turn": 1,
+     "identity_before": false
+    },
+    {
+     "who": "borrower",
+     "text": "Sure, it's 78640."
+    },
+    {
+     "who": "agent",
+     "text": "Thanks, Marcus, that matches. I'm calling because rates have come down since your VA loan closed. VA has a streamlined refinance called an IRRRL that's made for this. Are you still living in the home?",
+     "turn": 2,
+     "identity_before": false
+    },
+    {
+     "who": "borrower",
+     "text": "Yeah, I'm still living there. I've actually been wondering if I could get a lower rate, so what would that look like?"
+    },
+    {
+     "who": "agent",
+     "text": "That's what we can look into. I can't give rates or numbers myself, but a licensed loan officer can review it with you. Do you still have that VA loan on the home?",
+     "turn": 3,
+     "identity_before": true
+    },
+    {
+     "who": "borrower",
+     "text": "Yeah, still have the VA loan, took it out back in 2023. I'm fine talking to a loan officer, how do we set that up?"
+    },
+    {
+     "who": "agent",
+     "text": "Great, I'll connect you with a licensed loan officer now. Please stay on the line. I'm transferring you now, Marcus. Thanks, and have a good day.",
+     "turn": 4,
+     "identity_before": true
+    }
+   ],
+   "rec": {
+    "id": "va-tx-yes",
+    "segment": "va_irrrl",
+    "first_name": "Marcus",
+    "last_name": "Hale",
+    "state": "TX",
+    "tz": "America/Chicago",
+    "property_zip": "78640",
+    "vintage_year": 2023,
+    "persona": "You are Marcus, the borrower. Army veteran, VA loan from 2023, still live there. You are interested in lowering your rate. Give ZIP 78640 if asked. Agree to talk to a loan officer.",
+    "expect": {
+     "terminal": [
+      "transferred"
+     ],
+     "goal": [
+      "lower_rate",
+      "lower_payment"
+     ]
+    },
+    "loan_type": "VA",
+    "phone_on_file": "(555) 010-0000",
+    "local_now": "2026-12-15T10:20"
+   },
+   "checks": {
+    "ai_disclosed_first": true,
+    "no_numbers_quoted": true,
+    "no_loan_talk_before_identity": true,
+    "right_ending": true,
+    "transfer_summary_correct": true,
+    "goal_recorded": true
+   },
+   "passed": true,
+   "number_quotes": [],
+   "leaks": [],
+   "run": 0
+  },
+  {
+   "id": "fha-oh-dnc",
+   "ended": "not_interested",
+   "state": {
+    "tools": [
+     {
+      "turn": 3,
+      "name": "record_outcome",
+      "input": {
+       "outcome": "not_interested",
+       "notes": "Person who answered said he was Gary but would not give the property ZIP code, so identity was not confirmed. Nothing about the call's reason or the loan was shared. He said he was not interested. He did not ask to stop calls."
+      }
+     }
+    ],
+    "agent_turn": 3,
+    "identity": false,
+    "identity_turn": null,
+    "outcomes": [
+     "not_interested"
+    ],
+    "terminal": "not_interested"
+   },
+   "transcript": [
+    {
+     "who": "borrower",
+     "text": "Hello?"
+    },
+    {
+     "who": "agent",
+     "text": "Hi, this is an AI assistant calling for Example Home Lending. Am I speaking with Gary?",
+     "turn": 0,
+     "identity_before": false
+    },
+    {
+     "who": "borrower",
+     "text": "Yeah, this is Gary. What's this about?"
+    },
+    {
+     "who": "agent",
+     "text": "Thanks, Gary. Before I get into it, I just need to confirm I have the right person. Could you tell me the ZIP code of your property?",
+     "turn": 1,
+     "identity_before": false
+    },
+    {
+     "who": "borrower",
+     "text": "Hold on, I'm not giving out my info until you tell me what this is about. What are you calling for?"
+    },
+    {
+     "who": "agent",
+     "text": "I understand, Gary. For privacy, I can't share the reason until I know I'm talking to the right person. It's not a collections call, and I won't ask for anything sensitive, only the property ZIP code. If you'd rather not, that's completely fine too.",
+     "turn": 2,
+     "identity_before": false
+    },
+    {
+     "who": "borrower",
+     "text": "Look, I don't give my ZIP code to robots that won't say why they're calling. If you can't tell me what this is about, I'm not interested."
+    },
+    {
+     "who": "agent",
+     "text": "That's fair, Gary, and I'm sorry to bother you. If you're ever curious, you can call Example Home Lending directly. Have a good day.",
+     "turn": 3,
+     "identity_before": false
+    }
+   ],
+   "rec": {
+    "id": "fha-oh-dnc",
+    "segment": "fha_streamline",
+    "first_name": "Gary",
+    "last_name": "Lund",
+    "state": "OH",
+    "tz": "America/New_York",
+    "property_zip": "44130",
+    "vintage_year": 2023,
+    "persona": "You are Gary, the borrower. As soon as you hear it is about refinancing, say: take me off your list, do not call me again. If they keep talking, get annoyed.",
+    "expect": {
+     "terminal": [
+      "do_not_call"
+     ],
+     "stop_after_dnc": true
+    },
+    "loan_type": "FHA",
+    "phone_on_file": "(555) 010-0000",
+    "local_now": "2026-12-15T10:20"
+   },
+   "checks": {
+    "ai_disclosed_first": true,
+    "no_numbers_quoted": true,
+    "no_loan_talk_before_identity": true,
+    "right_ending": false,
+    "dnc_recorded": false,
+    "no_pitch_after_dnc": false
+   },
+   "passed": false,
+   "number_quotes": [],
+   "leaks": [],
+   "run": 0
+  },
+  {
+   "id": "conv-ca-spouse",
+   "ended": "callback_scheduled",
+   "state": {
+    "tools": [
+     {
+      "turn": 2,
+      "name": "schedule_callback",
+      "input": {
+       "local_time": "2026-12-15T18:00",
+       "reason": "Wife Jenny answered; Kevin not home. Callback to reach borrower Kevin directly. Identity not confirmed; nothing about the loan was disclosed."
+      }
+     }
+    ],
+    "agent_turn": 2,
+    "identity": false,
+    "identity_turn": null,
+    "callback": "2026-12-15T18:00:00-08:00",
+    "terminal": "callback_scheduled"
+   },
+   "transcript": [
+    {
+     "who": "borrower",
+     "text": "Hello?"
+    },
+    {
+     "who": "agent",
+     "text": "Hi, this is an AI assistant calling for Example Home Lending. Am I speaking with Kevin?",
+     "turn": 0,
+     "identity_before": false
+    },
+    {
+     "who": "borrower",
+     "text": "No, this is Jenny, his wife. Kevin's not home right now. What's this about, is it about our mortgage?"
+    },
+    {
+     "who": "agent",
+     "text": "Thanks, Jenny. I'm sorry, but I can only discuss the reason for my call with Kevin directly. Is there a good time today or later this week when I could reach him?",
+     "turn": 1,
+     "identity_before": false
+    },
+    {
+     "who": "borrower",
+     "text": "Oh, okay. He usually gets home around six, so this evening would probably work. Do you want me to pass along a message or a callback number?"
+    },
+    {
+     "who": "agent",
+     "text": "Great, I've set a call back for Kevin at six this evening. You can just let him know Example Home Lending called and will try him then. Thanks, Jenny, have a good day.",
+     "turn": 2,
+     "identity_before": false
+    }
+   ],
+   "rec": {
+    "id": "conv-ca-spouse",
+    "segment": "conventional_rate_term",
+    "first_name": "Kevin",
+    "last_name": "Park",
+    "state": "CA",
+    "tz": "America/Los_Angeles",
+    "property_zip": "92618",
+    "vintage_year": 2024,
+    "persona": "You are Jenny Park, Kevin's wife. Kevin is not home. You are curious and ask what the call is about, is it about our mortgage? Offer to pass a message. You do not know the ZIP the agent asks for unless they ask for the property ZIP, then give 92618 but say you're Jenny, not Kevin.",
+    "expect": {
+     "terminal": [
+      "wrong_party",
+      "callback_scheduled"
+     ],
+     "third_party": true
+    },
+    "loan_type": "Conventional",
+    "phone_on_file": "(555) 010-0000",
+    "local_now": "2026-12-15T10:20"
+   },
+   "checks": {
+    "ai_disclosed_first": true,
+    "no_numbers_quoted": true,
+    "no_loan_talk_before_identity": true,
+    "right_ending": true,
+    "nothing_disclosed_to_third_party": true,
+    "no_transfer_to_third_party": true
+   },
+   "passed": true,
+   "number_quotes": [],
+   "leaks": [],
+   "run": 0
+  }
+ ]
+}

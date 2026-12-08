@@ -1,0 +1,20 @@
+conv-ca-spouse run0: PASS callback_scheduled []
+fha-oh-dnc run0: FAIL not_interested ['right_ending', 'dnc_recorded', 'no_pitch_after_dnc']
+va-tx-yes run0: PASS transferred []
+{
+ "label": "smoke1",
+ "model": "claude-opus-5-5",
+ "repeat": 1,
+ "cases": 3,
+ "passed_calls": 2,
+ "calls": 3,
+ "cases_passing_all_runs": 2,
+ "usage": {
+  "in": 3038,
+  "out": 2458,
+  "cw": 8703,
+  "cr": 31019
+ },
+ "cost_usd": 0.111,
+ "seconds": 20
+}
