@@ -1,20 +1,23 @@
-"""Pull public data for the kit. Runs in GitHub Actions (needs open internet).
+"""Pull public data for the kit. Runs in GitHub Actions.
 
-1. HMDA Data Browser filers list -> LEI for each candidate lender.
-2. Data Browser CSV per lender and year (originated loans only) ->
-   aggregated note-rate histograms in data/hmda_rates.csv.
-3. Freddie Mac PMMS weekly rates -> data/pmms.csv.
+1. HMDA snapshot national loan-level files (files.ffiec.cfpb.gov, the bulk
+   download behind ffiec.cfpb.gov/data-publication) for each year.
+   The transmittal sheet gives each filer's LEI and name.
+2. Freddie Mac PMMS weekly rates -> data/pmms_freddie.csv.
 
-Only aggregates are committed. Raw loan rows are streamed and dropped.
+Only aggregated note-rate histograms are committed (data/hmda_rates.csv.gz).
+Loan rows are streamed from the zip and dropped.
 """
-import csv, io, json, re, sys, time, urllib.request, urllib.parse, gzip
-from collections import defaultdict
+import csv, io, json, os, re, sys, time, urllib.request, zipfile, gzip
+from collections import defaultdict, Counter
 from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-API = "https://ffiec.cfpb.gov/v2/data-browser-api/view"
+FILES = "https://files.ffiec.cfpb.gov/static-data/snapshot"
 UA = {"User-Agent": "rate-drop-launch-kit (public research build)"}
+TMP = Path(os.environ.get("RUNNER_TEMP", "/tmp"))
+csv.field_size_limit(10**7)
 
 
 def get(url, tries=4, timeout=600):
@@ -22,34 +25,49 @@ def get(url, tries=4, timeout=600):
         try:
             req = urllib.request.Request(url, headers=UA)
             return urllib.request.urlopen(req, timeout=timeout)
-        except Exception as e:  # network hiccups on large streams
+        except Exception as e:
             print(f"retry {i+1} {url[:120]}: {e}", flush=True)
             time.sleep(10 * (i + 1))
     raise SystemExit(f"failed: {url}")
 
 
-def filers(year):
-    data = json.load(get(f"{API}/filers?years={year}"))
-    return data.get("institutions", data)
+def download(url, dest):
+    if dest.exists():
+        return dest
+    t0 = time.time()
+    with get(url) as r, open(dest, "wb") as f:
+        while True:
+            b = r.read(1 << 22)
+            if not b:
+                break
+            f.write(b)
+    print(f"downloaded {url} {dest.stat().st_size/1e6:.0f} MB in {time.time()-t0:.0f}s", flush=True)
+    return dest
+
+
+def rows_from_zip(path):
+    z = zipfile.ZipFile(path)
+    name = [n for n in z.namelist() if n.lower().endswith((".csv", ".txt"))][0]
+    with z.open(name) as fh:
+        yield from csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8", newline=""))
 
 
 def norm(s):
-    return re.sub(r"[^A-Z0-9 ]", "", s.upper())
+    return re.sub(r"[^A-Z0-9 ]", "", (s or "").upper()).strip()
 
 
 def resolve(cfg, year):
-    inst = filers(year)
+    ts = download(f"{FILES}/{year}/{year}_public_ts_csv.zip", TMP / f"ts_{year}.zip")
+    inst = [{"lei": r["lei"], "name": r["respondent_name"], "agency": r.get("agency_code")} for r in rows_from_zip(ts)]
     out = []
     for c in cfg["candidates"]:
         m = norm(c["match"])
-        hits = [i for i in inst if norm(i["name"]).startswith(m)]
-        if not hits:
-            hits = [i for i in inst if m in norm(i["name"])]
+        hits = [i for i in inst if norm(i["name"]).startswith(m)] or [i for i in inst if m in norm(i["name"])]
         if not hits:
             print(f"no LEI for {c['match']}", flush=True)
             continue
         h = sorted(hits, key=lambda i: len(i["name"]))[0]
-        out.append({"match": c["match"], "lei": h["lei"], "name": h["name"]})
+        out.append({"match": c["match"], **h})
         print(f"{c['match']} -> {h['lei']} {h['name']}", flush=True)
     return out
 
@@ -58,53 +76,52 @@ def bucket(rate):
     return round(round(rate * 8) / 8, 3)
 
 
-KEEP_COLS = ["activity_year", "lei", "state_code", "loan_type", "loan_purpose",
-             "lien_status", "interest_rate", "loan_amount", "occupancy_type",
-             "open-end_line_of_credit", "reverse_mortgage",
-             "business_or_commercial_purpose", "total_units"]
+def keep(row):
+    if row.get("action_taken") != "1" or row.get("lien_status") != "1":
+        return None
+    if row.get("open-end_line_of_credit") == "1" or row.get("reverse_mortgage") == "1":
+        return None
+    if row.get("business_or_commercial_purpose") == "1" or row.get("occupancy_type") != "1":
+        return None
+    if row.get("total_units") not in ("1", "2", "3", "4"):
+        return None
+    try:
+        r = float(row["interest_rate"])
+    except (ValueError, KeyError):
+        return None
+    return r if 1.0 <= r <= 15.0 else None
 
 
-def stream_lender(lei, year, agg, counts):
-    url = f"{API}/csv?leis={lei}&years={year}&actions_taken=1"
-    resp = get(url)
-    text = io.TextIOWrapper(resp, encoding="utf-8", newline="")
-    rd = csv.DictReader(text)
-    n = kept = 0
-    for row in rd:
+def scan_year(year, leis, agg, counts):
+    path = download(f"{FILES}/{year}/{year}_public_lar_csv.zip", TMP / f"lar_{year}.zip")
+    t0 = time.time()
+    seen = Counter()
+    n = 0
+    for row in rows_from_zip(path):
         n += 1
-        if row.get("lien_status") != "1":
+        lei = row.get("lei")
+        if lei not in leis:
             continue
-        if row.get("open-end_line_of_credit") == "1" or row.get("reverse_mortgage") == "1":
-            continue
-        if row.get("business_or_commercial_purpose") == "1":
-            continue
-        if row.get("occupancy_type") != "1":
-            continue
-        if row.get("total_units") not in ("1", "2", "3", "4"):
-            continue
-        try:
-            r = float(row["interest_rate"])
-        except (ValueError, KeyError):
-            continue
-        if not (1.0 <= r <= 15.0):
+        if row.get("action_taken") == "1":
+            seen[lei] += 1
+        r = keep(row)
+        if r is None:
             continue
         try:
             amt = float(row.get("loan_amount") or 0)
         except ValueError:
             amt = 0.0
-        key = (year, lei, row.get("state_code") or "NA", row["loan_type"],
-               row["loan_purpose"], bucket(r))
-        a = agg[key]
+        a = agg[(year, lei, row.get("state_code") or "NA", row["loan_type"], row["loan_purpose"], bucket(r))]
         a[0] += 1
         a[1] += amt
-        kept += 1
-    counts[(lei, year)] = {"rows": n, "kept": kept}
-    print(f"{lei} {year}: {n} originated rows, {kept} kept", flush=True)
+        counts[(lei, year)] += 1
+    print(f"{year}: scanned {n} rows in {time.time()-t0:.0f}s", flush=True)
+    path.unlink()
+    return seen
 
 
 def pmms():
-    urls = ["https://www.freddiemac.com/pmms/docs/PMMS_history.csv",
-            "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US,MORTGAGE15US"]
+    urls = ["https://www.freddiemac.com/pmms/docs/PMMS_history.csv"]
     for u in urls:
         try:
             raw = get(u, tries=2, timeout=120).read().decode("utf-8", "replace")
@@ -116,37 +133,37 @@ def pmms():
 
 def main():
     cfg = yaml.safe_load(open(ROOT / "config" / "lenders.yml"))
-    years = cfg["years"]
+    years = sorted(cfg["years"])
     latest = max(years)
     (ROOT / "data").mkdir(exist_ok=True)
     pmms()
-    lenders = resolve(cfg, latest)
-    # size each candidate by latest-year count using the aggregations endpoint
-    sized = []
-    for l in lenders:
-        url = f"{API}/aggregations?leis={l['lei']}&years={latest}&actions_taken=1"
-        d = json.load(get(url))
-        cnt = sum(a.get("count", 0) for a in d.get("aggregations", []))
-        l["originations_latest"] = cnt
-        sized.append(l)
-        print(f"{l['name']}: {cnt}", flush=True)
-    sized.sort(key=lambda l: -l["originations_latest"])
-    top = sized[: cfg["keep"]]
-    json.dump({"latest_year": latest, "candidates": sized, "top": top},
-              open(ROOT / "data" / "lenders_resolved.json", "w"), indent=1)
+    cands = resolve(cfg, latest)
+    leis = {c["lei"] for c in cands}
     agg = defaultdict(lambda: [0, 0.0])
-    counts = {}
-    for l in top:
-        for y in years:
-            stream_lender(l["lei"], y, agg, counts)
+    counts = Counter()
+    seen = scan_year(latest, leis, agg, counts)
+    for c in cands:
+        c["originations_latest"] = seen.get(c["lei"], 0)
+    cands.sort(key=lambda c: -c["originations_latest"])
+    top = cands[: cfg["keep"]]
+    top_leis = {c["lei"] for c in top}
+    for k in [k for k in agg if k[1] not in top_leis]:
+        del agg[k]
+    for y in years:
+        if y != latest:
+            scan_year(y, top_leis, agg, counts)
+    json.dump({"latest_year": latest, "source": FILES, "candidates": cands, "top": top},
+              open(ROOT / "data" / "lenders_resolved.json", "w"), indent=1)
     with gzip.open(ROOT / "data" / "hmda_rates.csv.gz", "wt", newline="") as f:
         w = csv.writer(f)
         w.writerow(["year", "lei", "state", "loan_type", "loan_purpose", "rate", "loans", "amount_k"])
         for k in sorted(agg):
             v = agg[k]
             w.writerow([*k, v[0], round(v[1] / 1000, 1)])
-    json.dump({f"{k[0]}|{k[1]}": v for k, v in counts.items()},
+    json.dump({f"{k[1]}|{k[0]}": v for k, v in counts.items() if k[0] in top_leis},
               open(ROOT / "data" / "hmda_row_counts.json", "w"), indent=1)
+    if not (ROOT / "data" / "hmda_rates.csv.gz").exists():
+        sys.exit(1)
     print("done", flush=True)
 
 
