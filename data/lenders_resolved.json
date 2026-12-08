@@ -38,6 +38,13 @@
    "originations_latest": 86111
   },
   {
+   "match": "FAIRWAY INDEPENDENT MORT",
+   "lei": "549300MGPZBLQDIL7538",
+   "name": "FAIRWAY INDEPENDENT MORT CORP",
+   "agency": "7",
+   "originations_latest": 74450
+  },
+  {
    "match": "GUARANTEED RATE",
    "lei": "549300U3721PJGQZYY68",
    "name": "GUARANTEED RATE, INC.",
@@ -87,6 +94,13 @@
    "originations_latest": 37767
   },
   {
+   "match": "AMERISAVE MORTGAGE",
+   "lei": "549300YIQ7S7Z8PIHE53",
+   "name": "AMERISAVE MORTGAGE COMPANY",
+   "agency": "7",
+   "originations_latest": 24298
+  },
+  {
    "match": "PARAMOUNT RESIDENTIAL MORTGAGE",
    "lei": "254900ZFWS2106HWPH46",
    "name": "PARAMOUNT RESIDENTIAL MORTGAGE",
@@ -120,6 +134,13 @@
    "name": "CARDINAL FINANCIAL COMPANY, LI",
    "agency": "7",
    "originations_latest": 12657
+  },
+  {
+   "match": "NATIONS LENDING",
+   "lei": "254900WEP08K7U7S3A80",
+   "name": "NATIONS LENDING CORPORATION",
+   "agency": "7",
+   "originations_latest": 6568
   }
  ],
  "top": [
@@ -159,6 +180,13 @@
    "originations_latest": 86111
   },
   {
+   "match": "FAIRWAY INDEPENDENT MORT",
+   "lei": "549300MGPZBLQDIL7538",
+   "name": "FAIRWAY INDEPENDENT MORT CORP",
+   "agency": "7",
+   "originations_latest": 74450
+  },
+  {
    "match": "GUARANTEED RATE",
    "lei": "549300U3721PJGQZYY68",
    "name": "GUARANTEED RATE, INC.",
@@ -185,13 +213,6 @@
    "name": "NEWREZ LLC",
    "agency": "7",
    "originations_latest": 66567
-  },
-  {
-   "match": "MOVEMENT MORTGAGE",
-   "lei": "549300DD4R4SYK5RAQ92",
-   "name": "MOVEMENT MORTGAGE, LLC",
-   "agency": "7",
-   "originations_latest": 57781
   }
  ]
 }
