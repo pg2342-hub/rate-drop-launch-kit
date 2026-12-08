@@ -243,12 +243,12 @@ function render(){
 function thr(s){return D.rule[s]-Number(mode)}
 function drawHist(l){
  const svg=document.querySelector(`svg[data-h="${l}"]`);if(!svg)return;
- const W=760,rowH=78,top=8,left=112,right=12,H=top+rowH*3+34,h=D.lenders[l].hist;
+ const W=Math.round(Math.max(330,Math.min(760,svg.parentNode.clientWidth||760))),rowH=78,top=8,left=W<520?78:112,right=8,H=top+rowH*3+34,h=D.lenders[l].hist;
  const nb=h[D.segs[0]].length,bw=(W-left-right)/nb,x0=v=>left+((v-D.lo)/D.step)*bw;
  const mx=Math.max(1,...D.segs.flatMap(s=>h[s]));
  let o='';
  D.segs.forEach((s,ri)=>{const y0=top+ri*rowH,base=y0+rowH-18,t=thr(s);
-  o+=`<text x="0" y="${base-30}" class="rl">${D.segName[s]}</text><text x="0" y="${base-14}">${fmt(cnt(l)[s])} in</text>`;
+  o+=`<text x="0" y="${base-30}" class="rl">${W<520?D.segName[s].replace(' streamline',''):D.segName[s]}</text><text x="0" y="${base-14}">${fmt(cnt(l)[s])} in</text>`;
   {const zx2=Math.max(left,x0(t)-bw/2);o+=`<rect class="zone" x="${zx2}" y="${y0+18}" width="${W-right-zx2}" height="${base-y0-18}"/>`}
   o+=`<line x1="${left}" x2="${W-right}" y1="${base}" y2="${base}" stroke="var(--rule)"/>`;
   h[s].forEach((v,i)=>{if(!v)return;const g=D.lo+i*D.step,bh=Math.max(2,v/mx*(rowH-28));
@@ -260,8 +260,8 @@ function drawHist(l){
    o+=`<text x="${L?zx+4:zx-4}" y="${y0+12}" text-anchor="${L?'start':'end'}" class="rl">today's rate</text><text x="${L?tx-4:tx+4}" y="${y0+12}" text-anchor="${L?'end':'start'}" class="rl" fill="var(--green-deep)">${cl}</text>`}
  });
  const ay=top+rowH*3+2;
- for(let v=-2;v<=3.5;v+=1){const x=x0(v)-bw/2;o+=`<line x1="${x}" x2="${x}" y1="${ay-14}" y2="${ay-10}" stroke="var(--ink-2)"/><text x="${x}" y="${ay+2}" text-anchor="middle">${v>0?'+':''}${v}</text>`}
- o+=`<text x="${left+(W-left-right)/2}" y="${ay+22}" text-anchor="middle">Note rate minus today's rate for the loan type, in points</text>`;
+ for(let v=-2;v<=3.5;v+=(W<520?2:1)){const x=x0(v)-bw/2;o+=`<line x1="${x}" x2="${x}" y1="${ay-14}" y2="${ay-10}" stroke="var(--ink-2)"/><text x="${x}" y="${ay+2}" text-anchor="middle">${v>0?'+':''}${v}</text>`}
+ o+=`<text x="${left+(W-left-right)/2}" y="${ay+22}" text-anchor="middle">${W<520?'Note rate minus today\'s rate, points':'Note rate minus today\'s rate for the loan type, in points'}</text>`;
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;
 }
 document.querySelectorAll('#mode button').forEach(b=>b.addEventListener('click',()=>{
@@ -270,6 +270,7 @@ function pick(l){sel=l;document.querySelectorAll('.tile').forEach(t=>t.setAttrib
  document.querySelectorAll('.ld').forEach(d=>d.hidden=d.dataset.ld!==l);drawHist(l)}
 document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>pick(t.dataset.l)));
 pick('{{BIG}}');
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>sel&&drawHist(sel),150)});
 const cf=[...document.querySelectorAll('#cfilter button')];
 cf.forEach(b=>b.addEventListener('click',()=>{cf.forEach(x=>x.setAttribute('aria-checked',String(x===b)));const t=b.dataset.t;
  document.querySelectorAll('#cases tbody tr').forEach(r=>r.hidden=!(t==='all'||r.dataset.tier===t||r.dataset.seg===t))}));

@@ -222,8 +222,8 @@ def build(gate_label, cfg_lender):
 <figure class="hist" aria-label="Lender {lab}: loans by how far the note rate sits above today's rate"><svg data-h="{lab}" role="img"></svg>
 <figcaption>Each bar is the number of 2023 to 2025 loans whose note rate sits that far above (right) or below (left) today's rate for its loan type. Green bars sit past the call line, in the shaded zone, so they are on the call list.</figcaption></figure>
 <div class="two">
-<table class="t mini"><thead><tr><th>Segment</th><th class="num">In the campaign</th><th class="num">Loans 2023 to 2025</th><th class="num">Avg loan</th></tr></thead><tbody>{segrows}</tbody></table>
-<table class="t mini"><thead><tr><th>State</th><th class="num">Borrowers</th><th class="num">Call hours a week</th><th>Cap</th></tr></thead><tbody>{strows}</tbody></table>
+<div class="scroll"><table class="t mini"><thead><tr><th>Segment</th><th class="num">In the campaign</th><th class="num">All loans</th><th class="num">Avg loan</th></tr></thead><tbody>{segrows}</tbody></table></div>
+<div class="scroll"><table class="t mini"><thead><tr><th>State</th><th class="num">Borrowers</th><th class="num">Call hours a week</th><th>Cap</th></tr></thead><tbody>{strows}</tbody></table></div>
 </div>
 <p class="cfg"><a href="{GH}/blob/main/out/configs/lender_{lab}.yml">Read Lender {lab}'s compiled campaign config</a></p>
 </div>''')
