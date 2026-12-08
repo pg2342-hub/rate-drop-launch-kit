@@ -1,0 +1,197 @@
+{
+ "latest_year": 2025,
+ "source": "https://files.ffiec.cfpb.gov/static-data/snapshot",
+ "candidates": [
+  {
+   "match": "ROCKET MORTGAGE",
+   "lei": "549300FGXN1K3HLB1R50",
+   "name": "ROCKET MORTGAGE",
+   "agency": "7",
+   "originations_latest": 429332
+  },
+  {
+   "match": "CROSSCOUNTRY MORTGAGE",
+   "lei": "549300VZVN841I2ILS84",
+   "name": "CROSSCOUNTRY MORTGAGE, LLC",
+   "agency": "7",
+   "originations_latest": 125099
+  },
+  {
+   "match": "PENNYMAC LOAN SERVICES",
+   "lei": "RVDPPPGHCGZ40J4VQ731",
+   "name": "PENNYMAC LOAN SERVICES LLC",
+   "agency": "9",
+   "originations_latest": 100816
+  },
+  {
+   "match": "LOANDEPOT.COM",
+   "lei": "549300AG64NHILB7ZP05",
+   "name": "loanDepot.com LLC",
+   "agency": "7",
+   "originations_latest": 91730
+  },
+  {
+   "match": "GUILD MORTGAGE",
+   "lei": "549300AQ3T62GXDU7D76",
+   "name": "GUILD MORTGAGE COMPANY",
+   "agency": "7",
+   "originations_latest": 86111
+  },
+  {
+   "match": "GUARANTEED RATE",
+   "lei": "549300U3721PJGQZYY68",
+   "name": "GUARANTEED RATE, INC.",
+   "agency": "7",
+   "originations_latest": 70579
+  },
+  {
+   "match": "CMG MORTGAGE",
+   "lei": "549300GKFNPRWNS0GF29",
+   "name": "CMG MORTGAGE INC",
+   "agency": "7",
+   "originations_latest": 70353
+  },
+  {
+   "match": "FREEDOM MORTGAGE",
+   "lei": "549300LYRWPSYPK6S325",
+   "name": "FREEDOM MORTGAGE CORPORATION",
+   "agency": "7",
+   "originations_latest": 69982
+  },
+  {
+   "match": "NEWREZ",
+   "lei": "549300FNXYY540N23N64",
+   "name": "NEWREZ LLC",
+   "agency": "7",
+   "originations_latest": 66567
+  },
+  {
+   "match": "MOVEMENT MORTGAGE",
+   "lei": "549300DD4R4SYK5RAQ92",
+   "name": "MOVEMENT MORTGAGE, LLC",
+   "agency": "7",
+   "originations_latest": 57781
+  },
+  {
+   "match": "NATIONSTAR MORTGAGE",
+   "lei": "549300LBCBNR1OT00651",
+   "name": "Nationstar Mortgage",
+   "agency": "7",
+   "originations_latest": 52217
+  },
+  {
+   "match": "UNION HOME MORTGAGE",
+   "lei": "549300RPOGWJRH63HS39",
+   "name": "UNION HOME MORTGAGE CORP.",
+   "agency": "7",
+   "originations_latest": 37767
+  },
+  {
+   "match": "PARAMOUNT RESIDENTIAL MORTGAGE",
+   "lei": "254900ZFWS2106HWPH46",
+   "name": "PARAMOUNT RESIDENTIAL MORTGAGE",
+   "agency": "7",
+   "originations_latest": 23410
+  },
+  {
+   "match": "NFM",
+   "lei": "549300MCIFZSDHUT8X63",
+   "name": "NFM, INC",
+   "agency": "7",
+   "originations_latest": 18920
+  },
+  {
+   "match": "BETTER MORTGAGE",
+   "lei": "549300XY701IELCE5Q08",
+   "name": "Better Mortgage Corporation",
+   "agency": "7",
+   "originations_latest": 14567
+  },
+  {
+   "match": "PLANET HOME LENDING",
+   "lei": "54930021WPEXNHYZUL09",
+   "name": "PLANET HOME LENDING, LLC",
+   "agency": "7",
+   "originations_latest": 14469
+  },
+  {
+   "match": "CARDINAL FINANCIAL",
+   "lei": "549300VORTI31GZTJL53",
+   "name": "CARDINAL FINANCIAL COMPANY, LI",
+   "agency": "7",
+   "originations_latest": 12657
+  }
+ ],
+ "top": [
+  {
+   "match": "ROCKET MORTGAGE",
+   "lei": "549300FGXN1K3HLB1R50",
+   "name": "ROCKET MORTGAGE",
+   "agency": "7",
+   "originations_latest": 429332
+  },
+  {
+   "match": "CROSSCOUNTRY MORTGAGE",
+   "lei": "549300VZVN841I2ILS84",
+   "name": "CROSSCOUNTRY MORTGAGE, LLC",
+   "agency": "7",
+   "originations_latest": 125099
+  },
+  {
+   "match": "PENNYMAC LOAN SERVICES",
+   "lei": "RVDPPPGHCGZ40J4VQ731",
+   "name": "PENNYMAC LOAN SERVICES LLC",
+   "agency": "9",
+   "originations_latest": 100816
+  },
+  {
+   "match": "LOANDEPOT.COM",
+   "lei": "549300AG64NHILB7ZP05",
+   "name": "loanDepot.com LLC",
+   "agency": "7",
+   "originations_latest": 91730
+  },
+  {
+   "match": "GUILD MORTGAGE",
+   "lei": "549300AQ3T62GXDU7D76",
+   "name": "GUILD MORTGAGE COMPANY",
+   "agency": "7",
+   "originations_latest": 86111
+  },
+  {
+   "match": "GUARANTEED RATE",
+   "lei": "549300U3721PJGQZYY68",
+   "name": "GUARANTEED RATE, INC.",
+   "agency": "7",
+   "originations_latest": 70579
+  },
+  {
+   "match": "CMG MORTGAGE",
+   "lei": "549300GKFNPRWNS0GF29",
+   "name": "CMG MORTGAGE INC",
+   "agency": "7",
+   "originations_latest": 70353
+  },
+  {
+   "match": "FREEDOM MORTGAGE",
+   "lei": "549300LYRWPSYPK6S325",
+   "name": "FREEDOM MORTGAGE CORPORATION",
+   "agency": "7",
+   "originations_latest": 69982
+  },
+  {
+   "match": "NEWREZ",
+   "lei": "549300FNXYY540N23N64",
+   "name": "NEWREZ LLC",
+   "agency": "7",
+   "originations_latest": 66567
+  },
+  {
+   "match": "MOVEMENT MORTGAGE",
+   "lei": "549300DD4R4SYK5RAQ92",
+   "name": "MOVEMENT MORTGAGE, LLC",
+   "agency": "7",
+   "originations_latest": 57781
+  }
+ ]
+}

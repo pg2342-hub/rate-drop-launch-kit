@@ -1,6 +1,30 @@
+downloaded https://www.freddiemac.com/pmms/docs/PMMS_history.csv 0 MB in 0s
 PMMS from https://www.freddiemac.com/pmms/docs/PMMS_history.csv: 2907 lines
-retry 1 https://files.ffiec.cfpb.gov/static-data/snapshot/2025/2025_public_ts_csv.zip: HTTP Error 403: Forbidden
-retry 2 https://files.ffiec.cfpb.gov/static-data/snapshot/2025/2025_public_ts_csv.zip: HTTP Error 403: Forbidden
-retry 3 https://files.ffiec.cfpb.gov/static-data/snapshot/2025/2025_public_ts_csv.zip: HTTP Error 403: Forbidden
-retry 4 https://files.ffiec.cfpb.gov/static-data/snapshot/2025/2025_public_ts_csv.zip: HTTP Error 403: Forbidden
-failed: https://files.ffiec.cfpb.gov/static-data/snapshot/2025/2025_public_ts_csv.zip
+downloaded https://files.ffiec.cfpb.gov/static-data/snapshot/2025/2025_public_ts_csv.zip 0 MB in 0s
+ROCKET MORTGAGE -> 549300FGXN1K3HLB1R50 ROCKET MORTGAGE
+CROSSCOUNTRY MORTGAGE -> 549300VZVN841I2ILS84 CROSSCOUNTRY MORTGAGE, LLC
+LOANDEPOT.COM -> 549300AG64NHILB7ZP05 loanDepot.com LLC
+GUILD MORTGAGE -> 549300AQ3T62GXDU7D76 GUILD MORTGAGE COMPANY
+no LEI for FAIRWAY INDEPENDENT MORTGAGE
+GUARANTEED RATE -> 549300U3721PJGQZYY68 GUARANTEED RATE, INC.
+MOVEMENT MORTGAGE -> 549300DD4R4SYK5RAQ92 MOVEMENT MORTGAGE, LLC
+NEWREZ -> 549300FNXYY540N23N64 NEWREZ LLC
+NATIONSTAR MORTGAGE -> 549300LBCBNR1OT00651 Nationstar Mortgage
+FREEDOM MORTGAGE -> 549300LYRWPSYPK6S325 FREEDOM MORTGAGE CORPORATION
+CMG MORTGAGE -> 549300GKFNPRWNS0GF29 CMG MORTGAGE INC
+PENNYMAC LOAN SERVICES -> RVDPPPGHCGZ40J4VQ731 PENNYMAC LOAN SERVICES LLC
+UNION HOME MORTGAGE -> 549300RPOGWJRH63HS39 UNION HOME MORTGAGE CORP.
+NFM -> 549300MCIFZSDHUT8X63 NFM, INC
+no LEI for CORNERSTONE HOME LENDING
+no LEI for ACADEMY MORTGAGE
+PARAMOUNT RESIDENTIAL MORTGAGE -> 254900ZFWS2106HWPH46 PARAMOUNT RESIDENTIAL MORTGAGE
+CARDINAL FINANCIAL -> 549300VORTI31GZTJL53 CARDINAL FINANCIAL COMPANY, LI
+BETTER MORTGAGE -> 549300XY701IELCE5Q08 Better Mortgage Corporation
+PLANET HOME LENDING -> 54930021WPEXNHYZUL09 PLANET HOME LENDING, LLC
+downloaded https://files.ffiec.cfpb.gov/static-data/snapshot/2025/2025_public_lar_csv.zip 737 MB in 13s
+2025: scanned 13543606 rows in 152s
+downloaded https://files.ffiec.cfpb.gov/static-data/snapshot/2023/2023_public_lar_csv.zip 625 MB in 13s
+2023: scanned 11483889 rows in 127s
+downloaded https://files.ffiec.cfpb.gov/static-data/snapshot/2024/2024_public_lar_csv.zip 664 MB in 10s
+2024: scanned 12229298 rows in 136s
+done
