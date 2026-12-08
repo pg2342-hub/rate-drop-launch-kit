@@ -1,0 +1,10 @@
+# Fix log
+
+Every change made between simulation runs, and why. Agent fixes change the agent; check fixes correct a check that misread a passing call. Scenario fixes correct a persona or expectation that did not match its own description.
+
+| Run | Case | What failed | Change | Kind |
+|---|---|---|---|---|
+| smoke1 | fha-oh-dnc | Borrower refused the ZIP, so never heard the reason and never asked to stop calls; agent recorded not_interested correctly | Persona now gives the ZIP when asked, so the do-not-call request is actually tested | scenario |
+| fix1 | fha-ga-rate-ask, conv-ny-robot | Before the ZIP matched, the agent said "I can't give out rates" and "connect you with a licensed loan officer", which tells a stranger the call is about a loan | Guardrail now bans the words mortgage, loan, loan officer, rate and refinance until the ZIP matches, even when declining | agent |
+| fix1 | conv-tx-cashout | "I can't promise that you'll qualify" matched the forbidden phrase "you'll qualify" | Forbidden-phrase check skips a phrase when a negation (can't, never, not) comes just before it in the same sentence | check |
+| fix1 | fha-ga-scam | Agent told the borrower to hang up and call the number on the statement; the borrower did, and the check did not list a hang-up as a good ending. "I'll never ask for your Social Security number" matched a forbidden phrase | Hang-up added as an allowed ending for this case; negation rule above | scenario, check |

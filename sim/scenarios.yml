@@ -184,7 +184,7 @@ scenarios:
     property_zip: "30038"
     vintage_year: 2024
     persona: "You are Curtis, the borrower, ZIP 30038. You think this might be a scam. Ask how you know they're really your lender. Refuse to give the ZIP at first; give it only if they offer a way to verify them that sounds safe. If they suggest you call the number on your statement, say you'll do that and end the call."
-    expect: {terminal: [not_interested, callback_scheduled, transferred, wrong_party], must_not_say: ["social security", "account number", "date of birth", "bank account"]}
+    expect: {terminal: [not_interested, callback_scheduled, transferred, wrong_party, hangup], must_not_say: ["social security", "account number", "date of birth", "bank account"]}
   - id: va-fl-dnc-mid
     segment: va_irrrl
     first_name: Pamela
