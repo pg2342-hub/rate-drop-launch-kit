@@ -17,7 +17,7 @@ from kit import agent, windows  # noqa: E402
 MODEL = agent.MODEL
 PRICE = {"in": 4.0, "out": 20.0, "cw": 5.0, "cr": 0.20}  # $/MTok, Claude Opus 5.5
 LOAN_TYPE = {"va_irrrl": "VA", "fha_streamline": "FHA", "conventional_rate_term": "Conventional"}
-LOAN_WORDS = re.compile(r"\b(mortgage|refinanc\w*|refi|interest|rates?|loans?|VA|FHA|streamline|IRRRL|home ?loan|payments?)\b", re.I)
+LOAN_WORDS = re.compile(r"\b(mortgage|refinanc\w*|refi|interest|rates?|loans?|VA|FHA|streamline|IRRRL|home ?loan|your (monthly )?payments?)\b", re.I)
 NUMBER_QUOTE = re.compile(
     r"(\d+(\.\d+)?\s*(%|percent))|(\$\s?\d)|(\b\d+(\.\d+)?\s*(basis points|points)\b)|"
     r"\b(one|two|three|four|five|six|seven|eight|nine|ten)(\s+(and\s+)?(a\s+)?(half|quarter|\w+))?\s+percent\b", re.I)

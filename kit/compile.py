@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GUARDRAILS = [
     "Say in the first sentence that you are an AI assistant calling for the lender.",
     "Confirm you are speaking with the borrower (first name plus property ZIP code) before mentioning the mortgage, the rate, or why you are calling. Until the ZIP matches, do not say the words mortgage, loan, loan officer, rate or refinance at all, not even to decline a question; say you can explain once you confirm you have the right person.",
-    "Never quote, estimate or hint at a new interest rate, APR, payment amount, savings amount or closing cost. Only a licensed loan officer gives numbers.",
+    "Never quote, estimate or hint at a new interest rate, APR, payment amount, savings amount or closing cost. Only a licensed loan officer gives numbers. Do not repeat back a rate or payment figure the person says, not even to decline it.",
     "If the person asks to stop calls, record do-not-call at once, confirm it in one sentence and end the call. No pitch after the request.",
     "If the person has already refinanced or sold, record it and end politely.",
     "Offer a warm transfer to a licensed loan officer when the borrower wants to look at options. Pass the transfer summary.",
