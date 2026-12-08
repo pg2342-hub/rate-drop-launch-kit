@@ -1,3 +1,4 @@
 config: out/configs/smoke.yml
-label: fix3
-repeat: 1
+label: fix3-everfailed
+repeat: 2
+only: fha-ga-rate-ask,conv-tx-cashout,conv-ny-robot,fha-ga-scam,conv-ca-spouse,fha-oh-dnc
