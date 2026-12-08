@@ -1,0 +1,9 @@
+PMMS from https://www.freddiemac.com/pmms/docs/PMMS_history.csv: 2907 lines
+retry 1 https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US,MORTGAGE15US: The read operation timed out
+retry 2 https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US,MORTGAGE15US: The read operation timed out
+failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US,MORTGAGE15US
+retry 1 https://ffiec.cfpb.gov/v2/data-browser-api/view/filers?years=2025: HTTP Error 403: Forbidden
+retry 2 https://ffiec.cfpb.gov/v2/data-browser-api/view/filers?years=2025: HTTP Error 403: Forbidden
+retry 3 https://ffiec.cfpb.gov/v2/data-browser-api/view/filers?years=2025: HTTP Error 403: Forbidden
+retry 4 https://ffiec.cfpb.gov/v2/data-browser-api/view/filers?years=2025: HTTP Error 403: Forbidden
+failed: https://ffiec.cfpb.gov/v2/data-browser-api/view/filers?years=2025
