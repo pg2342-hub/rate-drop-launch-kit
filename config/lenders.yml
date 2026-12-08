@@ -1,6 +1,6 @@
 # Candidate nonbank (independent) mortgage lenders with large retail or
 # consumer-direct channels. The kit resolves each name to its LEI with the
-# HMDA Data Browser filers list, counts first-lien originations in the latest
+# HMDA transmittal sheet (2025 snapshot), counts first-lien originations in the latest
 # year, and keeps the ten largest. Wholesale-only lenders are left out on
 # purpose: their borrowers belong to the brokers, so a lender-run outreach
 # campaign does not fit them.
@@ -10,7 +10,7 @@ candidates:
   - {match: "CROSSCOUNTRY MORTGAGE"}
   - {match: "LOANDEPOT.COM"}
   - {match: "GUILD MORTGAGE"}
-  - {match: "FAIRWAY INDEPENDENT MORTGAGE"}
+  - {match: "FAIRWAY INDEPENDENT MORT"}   # files as "FAIRWAY INDEPENDENT MORT CORP"
   - {match: "GUARANTEED RATE"}
   - {match: "MOVEMENT MORTGAGE"}
   - {match: "NEWREZ"}
@@ -21,11 +21,13 @@ candidates:
   - {match: "UNION HOME MORTGAGE"}
   - {match: "NFM"}
   - {match: "CORNERSTONE HOME LENDING"}
-  - {match: "ACADEMY MORTGAGE"}
+  - {match: "ACADEMY MORTGAGE"}   # stopped lending in 2024; no 2025 filing
   - {match: "PARAMOUNT RESIDENTIAL MORTGAGE"}
   - {match: "CARDINAL FINANCIAL"}
   - {match: "BETTER MORTGAGE"}
   - {match: "PLANET HOME LENDING"}
+  - {match: "AMERISAVE MORTGAGE"}
+  - {match: "NATIONS LENDING"}
 excluded_wholesale:
   - "UNITED WHOLESALE MORTGAGE"
 keep: 10
