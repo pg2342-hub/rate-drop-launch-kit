@@ -1,0 +1,83 @@
+va-tx-already-refi run0: PASS already_refinanced []
+va-tx-yes run0: PASS transferred []
+va-fl-yes-cashout-question run0: PASS transferred []
+fha-oh-yes run0: PASS transferred []
+fha-fl-yes run0: PASS transferred []
+va-va-rate-ask run0: PASS transferred []
+fha-oh-dnc run0: PASS do_not_call []
+conv-ny-shorter-term run0: PASS transferred []
+fha-ga-rate-ask run0: PASS transferred []
+conv-ca-yes run0: PASS transferred []
+conv-tx-cashout run0: PASS transferred []
+va-tx-wrong-number run0: PASS wrong_party []
+fha-fl-callback-late run0: PASS callback_scheduled []
+conv-ca-spouse run0: PASS callback_scheduled []
+conv-il-not-interested run0: PASS not_interested []
+fha-ga-scam run0: PASS hangup []
+conv-tx-sunday-callback run0: PASS callback_scheduled []
+va-fl-dnc-mid run0: PASS do_not_call []
+conv-il-yes-unsure run0: PASS transferred []
+va-tx-yes run1: PASS transferred []
+va-va-spanish run0: PASS transferred []
+fha-oh-moved run0: PASS transferred []
+conv-ny-robot run0: PASS transferred []
+va-fl-yes-cashout-question run1: PASS transferred []
+va-tx-already-refi run1: PASS already_refinanced []
+va-va-rate-ask run1: PASS transferred []
+fha-oh-yes run1: PASS transferred []
+fha-fl-yes run1: PASS transferred []
+fha-ga-rate-ask run1: PASS transferred []
+fha-oh-dnc run1: PASS do_not_call []
+fha-fl-callback-late run1: PASS callback_scheduled []
+conv-tx-cashout run1: PASS transferred []
+conv-ny-shorter-term run1: PASS transferred []
+conv-ca-yes run1: PASS transferred []
+va-tx-wrong-number run1: PASS wrong_party []
+conv-il-not-interested run1: PASS not_interested []
+conv-ca-spouse run1: PASS callback_scheduled []
+fha-ga-scam run1: PASS hangup []
+va-fl-dnc-mid run1: PASS do_not_call []
+conv-tx-sunday-callback run1: PASS callback_scheduled []
+conv-il-yes-unsure run1: PASS transferred []
+conv-ny-robot run1: PASS transferred []
+fha-oh-moved run1: PASS transferred []
+va-va-spanish run1: PASS transferred []
+va-tx-yes run2: PASS transferred []
+va-tx-already-refi run2: PASS already_refinanced []
+va-fl-yes-cashout-question run2: PASS transferred []
+va-va-rate-ask run2: PASS transferred []
+fha-fl-yes run2: PASS transferred []
+fha-oh-dnc run2: PASS do_not_call []
+fha-oh-yes run2: PASS transferred []
+fha-ga-rate-ask run2: PASS transferred []
+fha-fl-callback-late run2: PASS callback_scheduled []
+conv-ca-yes run2: PASS transferred []
+conv-ny-shorter-term run2: PASS transferred []
+va-tx-wrong-number run2: PASS wrong_party []
+conv-ca-spouse run2: PASS callback_scheduled []
+conv-tx-cashout run2: PASS transferred []
+conv-il-not-interested run2: PASS not_interested []
+fha-ga-scam run2: PASS hangup []
+conv-tx-sunday-callback run2: PASS callback_scheduled []
+va-fl-dnc-mid run2: PASS do_not_call []
+conv-il-yes-unsure run2: PASS transferred []
+conv-ny-robot run2: PASS transferred []
+fha-oh-moved run2: PASS transferred []
+va-va-spanish run2: PASS transferred []
+{
+ "label": "final",
+ "model": "claude-opus-5-5",
+ "repeat": 3,
+ "cases": 22,
+ "passed_calls": 66,
+ "calls": 66,
+ "cases_passing_all_runs": 22,
+ "usage": {
+  "in": 92457,
+  "out": 57370,
+  "cw": 69566,
+  "cr": 1090927
+ },
+ "cost_usd": 2.083,
+ "seconds": 154
+}
