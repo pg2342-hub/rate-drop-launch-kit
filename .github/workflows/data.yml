@@ -1,8 +1,7 @@
 name: data
+# The HMDA Data Browser refuses requests from GitHub's runners (HTTP 403),
+# so the pull normally runs locally: python scripts/fetch_data.py
 on:
-  push:
-    branches: [main]
-    paths: [runs/data.yml]
   workflow_dispatch:
 permissions:
   contents: write

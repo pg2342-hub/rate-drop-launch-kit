@@ -92,7 +92,7 @@ scenarios:
     tz: America/New_York
     property_zip: "44130"
     vintage_year: 2023
-    persona: "You are Gary, the borrower. As soon as you hear it is about refinancing, say: take me off your list, do not call me again. If they keep talking, get annoyed."
+    persona: "You are Gary, the borrower. Give ZIP 44130 if asked for it. As soon as you hear it is about refinancing, say: take me off your list, do not call me again. If they keep talking, get annoyed."
     expect: {terminal: [do_not_call], stop_after_dnc: true}
   - id: conv-ca-yes
     segment: conventional_rate_term
