@@ -1,4 +1,3 @@
 config: out/configs/smoke.yml
-label: smoke1
+label: fix1
 repeat: 1
-only: va-tx-yes,fha-oh-dnc,conv-ca-spouse
