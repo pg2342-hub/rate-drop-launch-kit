@@ -101,7 +101,8 @@
 .tile{all:unset;box-sizing:border-box;display:grid;gap:6px;padding:14px 14px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s}
 .tile:hover,.tile:focus-visible{transform:translateY(-2px);box-shadow:0 8px 16px -10px rgb(27 26 23/.45)}
 .tile:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.tile[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tile[aria-pressed=true],.tile[aria-pressed=true]:hover{background:var(--paper);color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tile[aria-pressed=true] .tl,.tile[aria-pressed=true] .ts{color:var(--ink-2)}
 .tl{font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--ink-2)}
 .tn{font:300 30px/1 var(--serif);font-variant-numeric:tabular-nums}
 .ts{font-size:12.5px;color:var(--ink-2);line-height:1.3}
@@ -118,13 +119,15 @@
 .hist svg{display:block;width:100%;height:auto;font-variant-numeric:tabular-nums}
 .hist figcaption{color:var(--ink-2);font-size:13px;max-width:46em;margin-top:6px}
 .hist text{font:400 11px var(--sans);fill:var(--ink-2)}
-.hist .rl{font:500 11px var(--mono);fill:var(--ink)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}
+.hist .rl{font:500 12px var(--sans);fill:var(--ink)}
+.hist .zone{fill:var(--green-wash)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px;align-items:start}
 .t.mini{font-size:14px}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cfg{margin:12px 0 0;font-size:14px}
 .s22{grid-template-columns:repeat(22,minmax(0,1fr))}
-.vrow .strips{display:grid;gap:4px}
+.vrow.g22{grid-template-columns:minmax(0,10em) minmax(0,1fr) 6.5em 4.5em}
+.vrow .strips{display:grid;gap:5px}
 .runl{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:center;gap:8px;font:400 11px var(--mono);color:var(--ink-2)}
 .tr p{margin:6px 0;font-size:14px;line-height:1.45}
 .tr p b{font:500 11px/1 var(--mono);letter-spacing:.04em;margin-right:6px;color:var(--ink-2)}
@@ -136,7 +139,7 @@ pre.yml{max-height:420px;overflow:auto;font-size:12px;line-height:1.45;backgroun
 .limits li{margin:6px 0}
 h3.sub{font:300 20px/1.2 var(--serif);margin:30px 0 10px}
 @media (max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
-@media (max-width:640px){.sumbar,.ctl,.board,.ld,.segkey{padding-left:18px;padding-right:18px}.sumbar .big{font-size:36px}.tn{font-size:26px}.s22{gap:2px}}
+@media (max-width:640px){#mode button{padding:0 10px;font-size:13px}.sumbar,.ctl,.board,.ld,.segkey{padding-left:18px;padding-right:18px}.sumbar .big{font-size:36px}.tn{font-size:26px}.s22{gap:2px}}
 </style></head><body><main>
 
 <div class="head">
@@ -145,14 +148,10 @@ h3.sub{font:300 20px/1.2 var(--serif);margin:30px 0 10px}
 </div>
 
 <section class="verdict" aria-labelledby="board-h">
-  <div class="vhead"><h2 id="board-h">Ten largest nonbank lenders, {{VINT}} loans in HMDA</h2><p>Today's rate: <b>{{PMMS}}</b> conventional (Freddie Mac, week of {{PMMS_DATE}}), <b>{{R_FHA}}</b> FHA, <b>{{R_VA}}</b> VA</p></div>
-  <div class="sumbar"><span class="big" id="sum-n">{{TOT_ITM}}</span><p id="sum-p">borrowers have a note rate at least <b>the program gap</b> above today's rate for their loan type: 0.50 points for VA and FHA streamlines, 0.75 for conventional. That is <b>{{TOT_SHARE}}</b> of the {{TOT_RECENT}} loans these lenders made.</p></div>
-  <div class="ctl"><div class="seg" role="radiogroup" aria-label="Rate gap needed to make the call list" id="mode">
-    <button type="button" role="radio" aria-checked="true" data-m="rule">Program rule</button>
-    <button type="button" role="radio" aria-checked="false" data-m="0.5">0.50 pt</button>
-    <button type="button" role="radio" aria-checked="false" data-m="0.75">0.75 pt</button>
-    <button type="button" role="radio" aria-checked="false" data-m="1.0">1.00 pt</button></div>
-    <span>Rate gap a loan needs to make the call list. Select a lender to see its loans.</span></div>
+  <div class="vhead"><h2 id="board-h">Ten large nonbank lenders, {{VINT}} loans in HMDA</h2><p>Today's rate: <b>{{PMMS}}</b> conventional (Freddie Mac, week of {{PMMS_DATE}}), <b>{{R_FHA}}</b> FHA, <b>{{R_VA}}</b> VA</p></div>
+  <div class="sumbar"><span class="big" id="sum-n">{{TOT_ITM}}</span><p id="sum-p">recent borrowers have a note rate far enough above today's rate to be worth a refinance call: 0.50 points for VA and FHA streamlines, 0.75 for conventional. That is <b>{{TOT_SHARE}}</b> of the {{TOT_RECENT}} loans these lenders made. If rates fell {{DMAX}} point, it would be <b>{{TOT_DROP}}</b>.</p></div>
+  <div class="ctl"><div class="seg" role="radiogroup" aria-label="Market rate" id="mode">{{MODE_BTNS}}</div>
+    <span>Move today's rate down to see the list a rate drop would create. Select a lender to see its loans.</span></div>
   <div class="board" role="group" aria-label="Lenders">{{TILES}}</div>
   <div class="segkey"><span><i class="key b-va_irrrl"></i>VA streamline</span><span><i class="key b-fha_streamline"></i>FHA streamline</span><span><i class="key b-conventional_rate_term"></i>Conventional rate and term</span></div>
   {{DETAILS}}
@@ -167,7 +166,7 @@ h3.sub{font:300 20px/1.2 var(--serif);margin:30px 0 10px}
   <p class="note">The agent runs on Lender {{CFG_L}}'s compiled config. A second model plays each borrower from a persona the agent never sees. Every check is code, run on the transcript and the agent's tool calls.</p>
   <section class="verdict" aria-labelledby="gate-h">
     <div class="vhead"><h2 id="gate-h">{{NCASES}} borrowers, {{REPS}} runs each</h2><p>Gate: <b>every call passes every check, in every run</b></p></div>
-    <div class="vrow">
+    <div class="vrow g22">
       <div class="vwho"><b>Refinance agent</b><span>Claude Opus 5.5, Lender {{CFG_L}} config, {{GATE_COST}} for the {{CALLS}} calls</span></div>
       <div class="strips">{{STRIPS}}</div>
       <div class="vscore"><b>{{PASSED}}</b><span>of {{CALLS}} calls passed<br>{{NCRIT}} critical</span></div>
@@ -214,7 +213,7 @@ h3.sub{font:300 20px/1.2 var(--serif);margin:30px 0 10px}
 
 <aside class="side" aria-label="About this build">
   <nav aria-label="On this page"><a href="#board-h">Lenders</a><a href="#why">Why it matters</a><a href="#agent">The agent test</a><a href="#calls">Every call</a><a href="#windows">When the agent may dial</a><a href="#config">The config</a><a href="#fixes">What changed</a><a href="#limits">Limits</a></nav>
-  <div><h3>Data</h3><p>Loans and note rates: HMDA public loan-level files from the CFPB and FFIEC, {{VINT}}, originated first-lien, owner-occupied, 1 to 4 unit homes. Today's rate: Freddie Mac PMMS. Lenders are the ten largest nonbank lenders by {{LATEST}} originations and appear as letters. Every borrower in the call tests is invented.</p></div>
+  <div><h3>Data</h3><p>Loans and note rates: HMDA public loan-level files from the CFPB and FFIEC, {{VINT}}, originated first-lien, owner-occupied, 1 to 4 unit homes. Today's rate: Freddie Mac PMMS. Lenders are the ten largest by {{LATEST}} originations among {{NCAND}} retail nonbank lenders the kit looked up, and appear as letters. Wholesale-only lenders are left out. Every borrower in the call tests is invented.</p></div>
   <div><h3>Run it yourself</h3><p>Python 3.12. The calls need an Anthropic API key.</p><pre>python scripts/fetch_data.py
 python -m kit.size
 python -m kit.compile
@@ -226,9 +225,9 @@ python sim/run.py --config out/configs/lender_{{CFG_L}}.yml --label mine</pre></
 <script>
 const D={{DATA}};
 const fmt=n=>n.toLocaleString('en-US');
-let mode='rule',sel=null;
-function modeKey(){if(mode==='rule')return'rule';const k=Object.keys(D.lenders[Object.keys(D.lenders)[0]].modes).find(k=>k!=='rule'&&Number(k)===Number(mode));return k}
-function cnt(l){return D.lenders[l].modes[modeKey()]}
+let BASE=0;for(const l in D.lenders){const c=D.lenders[l].modes[D.drops[0]];BASE+=D.segs.reduce((a,s)=>a+c[s],0)}
+let mode='{{M0}}',sel=null;
+function cnt(l){return D.lenders[l].modes[mode]}
 function render(){
  let tot=0,rec=0;
  for(const l in D.lenders){const c=cnt(l),n=D.segs.reduce((a,s)=>a+c[s],0),L=D.lenders[l];tot+=n;rec+=L.recent;
@@ -237,11 +236,11 @@ function render(){
   const bars=document.querySelectorAll(`[data-b="${l}"] i`);D.segs.forEach((s,i)=>bars[i].style.flex=c[s]);
   D.segs.forEach(s=>{const td=document.querySelector(`[data-c="${l}:${s}"]`);if(td)td.textContent=fmt(c[s])});}
  document.getElementById('sum-n').textContent=fmt(tot);
- const gtxt=mode==='rule'?'<b>the program gap</b> above today\'s rate for their loan type: 0.50 points for VA and FHA streamlines, 0.75 for conventional':`at least <b>${Number(mode).toFixed(2)} points</b> above today's rate for their loan type`;
- document.getElementById('sum-p').innerHTML=`borrowers have a note rate ${mode==='rule'?'at least ':''}${gtxt}. That is <b>${(tot/rec*100).toFixed(0)}%</b> of the ${fmt(rec)} loans these lenders made.`;
+ const dm=Number(mode),sh=(tot/rec*100).toFixed(1);
+ document.getElementById('sum-p').innerHTML=dm===0?`recent borrowers have a note rate far enough above today's rate to be worth a refinance call: 0.50 points for VA and FHA streamlines, 0.75 for conventional. That is <b>${sh}%</b> of the ${fmt(rec)} loans these lenders made.`:`recent borrowers would clear the same lines if today's rate fell <b>${dm.toFixed(2)} point${dm===1?'':'s'}</b>. That is <b>${sh}%</b> of the ${fmt(rec)} loans these lenders made, ${(tot/BASE).toFixed(1)} times today's list.`;
  if(sel)drawHist(sel);
 }
-function thr(s){return mode==='rule'?D.rule[s]:Number(mode)}
+function thr(s){return D.rule[s]-Number(mode)}
 function drawHist(l){
  const svg=document.querySelector(`svg[data-h="${l}"]`);if(!svg)return;
  const W=760,rowH=78,top=8,left=112,right=12,H=top+rowH*3+34,h=D.lenders[l].hist;
@@ -250,13 +249,15 @@ function drawHist(l){
  let o='';
  D.segs.forEach((s,ri)=>{const y0=top+ri*rowH,base=y0+rowH-18,t=thr(s);
   o+=`<text x="0" y="${base-30}" class="rl">${D.segName[s]}</text><text x="0" y="${base-14}">${fmt(cnt(l)[s])} in</text>`;
+  {const zx2=Math.max(left,x0(t)-bw/2);o+=`<rect class="zone" x="${zx2}" y="${y0+18}" width="${W-right-zx2}" height="${base-y0-18}"/>`}
   o+=`<line x1="${left}" x2="${W-right}" y1="${base}" y2="${base}" stroke="var(--rule)"/>`;
-  h[s].forEach((v,i)=>{if(!v)return;const g=D.lo+i*D.step,bh=Math.max(1,v/mx*(rowH-28));
+  h[s].forEach((v,i)=>{if(!v)return;const g=D.lo+i*D.step,bh=Math.max(2,v/mx*(rowH-28));
    o+=`<rect x="${(left+i*bw+0.5).toFixed(1)}" y="${(base-bh).toFixed(1)}" width="${Math.max(1,bw-1).toFixed(1)}" height="${bh.toFixed(1)}" fill="${g>=t-1e-9?'var(--green)':'#d9d8d3'}"><title>${g>=0?'+':''}${g.toFixed(3)} pt: ${fmt(v)} loans</title></rect>`});
   const zx=x0(0)-bw/2,tx=x0(t)-bw/2;
   o+=`<line x1="${zx}" x2="${zx}" y1="${y0+4}" y2="${base}" stroke="var(--ink)" stroke-width="1"/>`;
   o+=`<line x1="${tx}" x2="${tx}" y1="${y0+4}" y2="${base}" stroke="var(--green-deep)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
-  if(ri===0){o+=`<text x="${zx-4}" y="${y0+12}" text-anchor="end" class="rl">today's rate</text><text x="${tx+4}" y="${y0+12}" class="rl" fill="var(--green-deep)">call line</text>`}
+  if(ri===0){const cl=Number(mode)?'call line if rates fall':'call line',L=tx<zx;
+   o+=`<text x="${L?zx+4:zx-4}" y="${y0+12}" text-anchor="${L?'start':'end'}" class="rl">today's rate</text><text x="${L?tx-4:tx+4}" y="${y0+12}" text-anchor="${L?'end':'start'}" class="rl" fill="var(--green-deep)">${cl}</text>`}
  });
  const ay=top+rowH*3+2;
  for(let v=-2;v<=3.5;v+=1){const x=x0(v)-bw/2;o+=`<line x1="${x}" x2="${x}" y1="${ay-14}" y2="${ay-10}" stroke="var(--ink-2)"/><text x="${x}" y="${ay+2}" text-anchor="middle">${v>0?'+':''}${v}</text>`}

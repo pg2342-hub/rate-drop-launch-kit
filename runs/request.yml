@@ -1,4 +1,3 @@
-config: out/configs/smoke.yml
-label: fix3-everfailed
-repeat: 2
-only: fha-ga-rate-ask,conv-tx-cashout,conv-ny-robot,fha-ga-scam,conv-ca-spouse,fha-oh-dnc
+config: out/configs/lender_D.yml
+label: final
+repeat: 3

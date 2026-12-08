@@ -92,7 +92,8 @@ def load_results(label):
 def histograms(sz):
     """lender label -> segment -> [loans per 1/8-point gap bucket]."""
     mkt = sz["market"]["by_loan_type"]
-    labels = {lei: l["label"] for lei, l in sz["lenders"].items()}
+    top = json.load(open(ROOT / "data" / "lenders_resolved.json"))["top"]
+    labels = {l["lei"]: chr(ord("A") + i) for i, l in enumerate(top)}  # same order as kit/size.py
     vint = set(sz["vintages"])
     nb = int(round((HI - LO) / STEP)) + 1
     h = {lab: {s: [0] * nb for s in SEG_NAME} for lab in labels.values()}
@@ -148,12 +149,9 @@ def state_rows(states_needed):
     return out
 
 
-def lender_modes(l, gaps):
-    """Count per segment for each mode: program rule, then each flat gap."""
-    modes = {"rule": {s: v["in_the_money"] for s, v in l["segments"].items()}}
-    for g in gaps:
-        modes[str(g)] = {s: v["sensitivity"][str(g)] for s, v in l["segments"].items()}
-    return modes
+def lender_modes(l, drops):
+    """Count per segment today and if today's rate fell by each drop."""
+    return {str(d): {s: v["if_rates_fall"][str(d)] for s, v in l["segments"].items()} for d in drops}
 
 
 def build(gate_label, cfg_lender):
@@ -164,18 +162,18 @@ def build(gate_label, cfg_lender):
     if not gate:
         sys.exit(f"no results for gate run {gate_label}")
     mkt = sz["market"]
-    gaps = rules["sensitivity_gaps"]
+    drops = rules["rate_drops"]
     lenders = sorted(sz["lenders"].values(), key=lambda l: l["label"])
     hist = histograms(sz)
 
     data = {
-        "gaps": gaps, "lo": LO, "step": STEP,
+        "drops": [str(d) for d in drops], "lo": LO, "step": STEP,
         "rule": {s: rules["segments"][s]["min_gap"] for s in SEG_NAME},
         "segs": list(SEG_NAME), "segName": SEG_NAME,
         "lenders": {l["label"]: {
             "recent": l["recent_loans"],
             "base": {s: v["of_loans"] for s, v in l["segments"].items()},
-            "modes": lender_modes(l, gaps),
+            "modes": lender_modes(l, drops),
             "hist": hist[l["label"]],
         } for l in lenders},
     }
@@ -184,6 +182,11 @@ def build(gate_label, cfg_lender):
     tot_itm = sum(l["in_the_money"] for l in lenders)
     tot_recent = sum(l["recent_loans"] for l in lenders)
     big = max(lenders, key=lambda l: l["in_the_money"])
+    dmax = str(max(drops))
+    tot_drop = sum(v["if_rates_fall"][dmax] for l in lenders for v in l["segments"].values())
+    mode_btns = "".join(
+        f'<button type="button" role="radio" aria-checked="{str(d == 0).lower()}" data-m="{d}">'
+        + ("Today" if d == 0 else f"\u2212{d:.2f} pt") + "</button>" for d in drops)
     pmms_date = mkt["pmms_date"]
     r = mkt["by_loan_type"]
 
@@ -212,15 +215,15 @@ def build(gate_label, cfg_lender):
         strows = "".join(
             f'<tr><td class="n">{t["state"]}</td><td class="num">{fmt(t["loans"])}</td>'
             f'<td class="num">{t["weekly_hours"]:g} h</td>'
-            f'<td>{"3 calls per 24 h" if t["cap_24h"] else ""}</td></tr>'
+            f'<td>{"3 per 24 h" if t["cap_24h"] else ""}</td></tr>'
             for t in l["top_states"][:8])
         details.append(f'''<div class="ld" data-ld="{lab}" hidden>
 <div class="ldh"><h3>Lender {lab}</h3><p>{pct(l["stricter_state_share"])} of these borrowers live in a state with a stricter calling window than the federal one; {pct(l["capped_state_share"])} live where calls are capped at 3 per 24 hours.</p></div>
 <figure class="hist" aria-label="Lender {lab}: loans by how far the note rate sits above today's rate"><svg data-h="{lab}" role="img"></svg>
-<figcaption>Each bar is the number of 2023 to 2025 loans whose note rate sits that far above (right) or below (left) today's rate for its loan type. Green bars clear the line, so they are in the campaign.</figcaption></figure>
+<figcaption>Each bar is the number of 2023 to 2025 loans whose note rate sits that far above (right) or below (left) today's rate for its loan type. Green bars sit past the call line, in the shaded zone, so they are on the call list.</figcaption></figure>
 <div class="two">
 <table class="t mini"><thead><tr><th>Segment</th><th class="num">In the campaign</th><th class="num">Loans 2023 to 2025</th><th class="num">Avg loan</th></tr></thead><tbody>{segrows}</tbody></table>
-<table class="t mini"><thead><tr><th>State</th><th class="num">Borrowers</th><th class="num">Legal call hours a week</th><th>Cap</th></tr></thead><tbody>{strows}</tbody></table>
+<table class="t mini"><thead><tr><th>State</th><th class="num">Borrowers</th><th class="num">Call hours a week</th><th>Cap</th></tr></thead><tbody>{strows}</tbody></table>
 </div>
 <p class="cfg"><a href="{GH}/blob/main/out/configs/lender_{lab}.yml">Read Lender {lab}'s compiled campaign config</a></p>
 </div>''')
@@ -318,12 +321,14 @@ def build(gate_label, cfg_lender):
 
     page = TEMPLATE
     subs = {
-        "{{DESC}}": esc(f"Sizes a refinance outreach campaign for the ten largest nonbank lenders from public HMDA note rates: {fmt(tot_itm)} recent borrowers sit at least the program gap above today's rate. The voice agent passed {passed_calls} of {calls} simulated calls."),
+        "{{DESC}}": esc(f"Sizes a refinance outreach campaign for ten large nonbank lenders from public HMDA note rates: {fmt(tot_itm)} recent borrowers clear the refinance line at today's rate and {fmt(tot_drop)} would if rates fell {max(drops):.2f} point. The voice agent passed {passed_calls} of {calls} simulated calls."),
         "{{PMMS}}": f"{mkt['pmms_30yr']:.2f}%",
         "{{PMMS_DATE}}": esc(pmms_date),
         "{{R_CONV}}": f"{r['1']:.2f}%", "{{R_FHA}}": f"{r['2']:.2f}%", "{{R_VA}}": f"{r['3']:.2f}%",
-        "{{TOT_ITM}}": fmt(tot_itm), "{{TOT_RECENT}}": fmt(tot_recent), "{{TOT_SHARE}}": pct(tot_itm / tot_recent),
-        "{{BIG}}": big["label"],
+        "{{TOT_ITM}}": fmt(tot_itm), "{{TOT_RECENT}}": fmt(tot_recent), "{{TOT_SHARE}}": pct(tot_itm / tot_recent, 1),
+        "{{BIG}}": big["label"], "{{MODE_BTNS}}": mode_btns, "{{M0}}": str(drops[0]),
+        "{{TOT_DROP}}": fmt(tot_drop), "{{DMAX}}": f"{max(drops):.2f}",
+        "{{GROW}}": f"{tot_drop / tot_itm:.0f}",
         "{{TILES}}": "".join(tiles), "{{DETAILS}}": "".join(details),
         "{{STRIPS}}": strips, "{{PASSED}}": str(passed_calls), "{{CALLS}}": str(calls), "{{REPS}}": str(reps),
         "{{NCASES}}": str(len(ids)), "{{NCRIT}}": str(n_crit),
@@ -337,6 +342,7 @@ def build(gate_label, cfg_lender):
         "{{GH}}": GH, "{{DATA}}": json.dumps(data, separators=(",", ":")),
         "{{VINT}}": f"{min(sz['vintages'])} to {max(sz['vintages'])}",
         "{{LATEST}}": str(sz["latest_year"]),
+        "{{NCAND}}": str(len(json.load(open(ROOT / "data" / "lenders_resolved.json"))["candidates"])),
     }
     for k, v in subs.items():
         page = page.replace(k, v)

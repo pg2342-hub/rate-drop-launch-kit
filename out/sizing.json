@@ -1,0 +1,2058 @@
+{
+ "market": {
+  "pmms_date": "12/3/2026",
+  "pmms_30yr": 7.21,
+  "hmda_purchase_medians": {
+   "1": 6.625,
+   "2": 6.25,
+   "3": 6.125
+  },
+  "spreads_vs_conventional": {
+   "1": 0.0,
+   "2": -0.375,
+   "3": -0.5
+  },
+  "by_loan_type": {
+   "1": 7.21,
+   "2": 6.835,
+   "3": 6.71
+  }
+ },
+ "latest_year": 2025,
+ "vintages": [
+  2023,
+  2024,
+  2025
+ ],
+ "lenders": {
+  "A": {
+   "label": "A",
+   "recent_loans": 827992,
+   "in_the_money": 18433,
+   "share": 0.0223,
+   "segments": {
+    "va_irrrl": {
+     "in_the_money": 3052,
+     "of_loans": 83146,
+     "share": 0.0367,
+     "by_year": {
+      "2023": 1127,
+      "2024": 778,
+      "2025": 1147
+     },
+     "avg_loan_k": 308.9,
+     "sensitivity": {
+      "0.5": 3052,
+      "0.75": 904,
+      "1.0": 273
+     },
+     "if_rates_fall": {
+      "0.0": 3052,
+      "0.25": 7702,
+      "0.5": 11217,
+      "1.0": 28662
+     }
+    },
+    "fha_streamline": {
+     "in_the_money": 6371,
+     "of_loans": 200398,
+     "share": 0.0318,
+     "by_year": {
+      "2023": 3923,
+      "2024": 695,
+      "2025": 1753
+     },
+     "avg_loan_k": 201.3,
+     "sensitivity": {
+      "0.5": 6371,
+      "0.75": 1906,
+      "1.0": 219
+     },
+     "if_rates_fall": {
+      "0.0": 6371,
+      "0.25": 16817,
+      "0.5": 38393,
+      "1.0": 90435
+     }
+    },
+    "conventional_rate_term": {
+     "in_the_money": 9010,
+     "of_loans": 544448,
+     "share": 0.0165,
+     "by_year": {
+      "2023": 6299,
+      "2024": 2214,
+      "2025": 497
+     },
+     "avg_loan_k": 264.5,
+     "sensitivity": {
+      "0.5": 19724,
+      "0.75": 9010,
+      "1.0": 2005
+     },
+     "if_rates_fall": {
+      "0.0": 9010,
+      "0.25": 19724,
+      "0.5": 49562,
+      "1.0": 175903
+     }
+    }
+   },
+   "stricter_state_share": 0.507,
+   "capped_state_share": 0.0846,
+   "top_states": [
+    {
+     "state": "TX",
+     "loans": 2760,
+     "weekly_hours": 74.0,
+     "cap_24h": null
+    },
+    {
+     "state": "MI",
+     "loans": 1128,
+     "weekly_hours": 77.0,
+     "cap_24h": null
+    },
+    {
+     "state": "CA",
+     "loans": 1089,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "FL",
+     "loans": 1082,
+     "weekly_hours": 77.0,
+     "cap_24h": 3
+    },
+    {
+     "state": "PA",
+     "loans": 946,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "OH",
+     "loans": 885,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NY",
+     "loans": 857,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "GA",
+     "loans": 855,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NC",
+     "loans": 694,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IL",
+     "loans": 657,
+     "weekly_hours": 90.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IN",
+     "loans": 587,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "VA",
+     "loans": 445,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    }
+   ],
+   "by_state": {
+    "AK": 30,
+    "AL": 355,
+    "AR": 240,
+    "AZ": 320,
+    "CA": 1089,
+    "CO": 215,
+    "CT": 168,
+    "DE": 57,
+    "FL": 1082,
+    "GA": 855,
+    "HI": 23,
+    "IA": 135,
+    "ID": 68,
+    "IL": 657,
+    "IN": 587,
+    "KS": 203,
+    "KY": 409,
+    "LA": 199,
+    "MA": 163,
+    "MD": 246,
+    "ME": 75,
+    "MI": 1128,
+    "MN": 210,
+    "MO": 356,
+    "MS": 161,
+    "MT": 37,
+    "NC": 694,
+    "ND": 28,
+    "NE": 105,
+    "NH": 54,
+    "NJ": 322,
+    "NM": 109,
+    "NV": 123,
+    "NY": 857,
+    "OH": 885,
+    "OK": 231,
+    "OR": 118,
+    "PA": 946,
+    "RI": 28,
+    "SC": 420,
+    "SD": 28,
+    "TN": 426,
+    "TX": 2760,
+    "UT": 97,
+    "VA": 445,
+    "VT": 37,
+    "WA": 211,
+    "WI": 216,
+    "WV": 185,
+    "WY": 35,
+    "DC": 5
+   }
+  },
+  "B": {
+   "label": "B",
+   "recent_loans": 272567,
+   "in_the_money": 14135,
+   "share": 0.0519,
+   "segments": {
+    "va_irrrl": {
+     "in_the_money": 2983,
+     "of_loans": 27040,
+     "share": 0.1103,
+     "by_year": {
+      "2023": 1460,
+      "2024": 1113,
+      "2025": 410
+     },
+     "avg_loan_k": 356.2,
+     "sensitivity": {
+      "0.5": 2983,
+      "0.75": 725,
+      "1.0": 459
+     },
+     "if_rates_fall": {
+      "0.0": 2983,
+      "0.25": 3968,
+      "0.5": 8356,
+      "1.0": 17213
+     }
+    },
+    "fha_streamline": {
+     "in_the_money": 4492,
+     "of_loans": 71404,
+     "share": 0.0629,
+     "by_year": {
+      "2023": 2707,
+      "2024": 874,
+      "2025": 911
+     },
+     "avg_loan_k": 262.1,
+     "sensitivity": {
+      "0.5": 4492,
+      "0.75": 3440,
+      "1.0": 659
+     },
+     "if_rates_fall": {
+      "0.0": 4492,
+      "0.25": 16641,
+      "0.5": 19569,
+      "1.0": 44105
+     }
+    },
+    "conventional_rate_term": {
+     "in_the_money": 6660,
+     "of_loans": 171943,
+     "share": 0.0387,
+     "by_year": {
+      "2023": 2789,
+      "2024": 2043,
+      "2025": 1828
+     },
+     "avg_loan_k": 504.2,
+     "sensitivity": {
+      "0.5": 10445,
+      "0.75": 6660,
+      "1.0": 3617
+     },
+     "if_rates_fall": {
+      "0.0": 6660,
+      "0.25": 10445,
+      "0.5": 24346,
+      "1.0": 73721
+     }
+    }
+   },
+   "stricter_state_share": 0.4707,
+   "capped_state_share": 0.1242,
+   "top_states": [
+    {
+     "state": "OH",
+     "loans": 1910,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "FL",
+     "loans": 1526,
+     "weekly_hours": 77.0,
+     "cap_24h": 3
+    },
+    {
+     "state": "TX",
+     "loans": 1214,
+     "weekly_hours": 74.0,
+     "cap_24h": null
+    },
+    {
+     "state": "CA",
+     "loans": 833,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "PA",
+     "loans": 709,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IL",
+     "loans": 669,
+     "weekly_hours": 90.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NJ",
+     "loans": 648,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NC",
+     "loans": 549,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "WA",
+     "loans": 539,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "AZ",
+     "loans": 513,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "GA",
+     "loans": 404,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NY",
+     "loans": 391,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    }
+   ],
+   "by_state": {
+    "AK": 10,
+    "AL": 138,
+    "AR": 51,
+    "AZ": 513,
+    "CA": 833,
+    "CO": 208,
+    "CT": 116,
+    "DC": 8,
+    "DE": 53,
+    "FL": 1526,
+    "GA": 404,
+    "HI": 25,
+    "IA": 18,
+    "ID": 37,
+    "IL": 669,
+    "IN": 288,
+    "KS": 58,
+    "KY": 93,
+    "LA": 99,
+    "MA": 364,
+    "MD": 158,
+    "ME": 18,
+    "MI": 293,
+    "MN": 199,
+    "MO": 102,
+    "MS": 102,
+    "MT": 65,
+    "NC": 549,
+    "ND": 4,
+    "NE": 25,
+    "NH": 81,
+    "NJ": 648,
+    "NM": 55,
+    "NV": 189,
+    "NY": 391,
+    "OH": 1910,
+    "OK": 72,
+    "OR": 139,
+    "PA": 709,
+    "PR": 7,
+    "RI": 18,
+    "SC": 316,
+    "SD": 13,
+    "TN": 245,
+    "TX": 1214,
+    "UT": 73,
+    "VA": 202,
+    "VT": 4,
+    "WA": 539,
+    "WI": 199,
+    "WV": 71,
+    "WY": 14
+   }
+  },
+  "C": {
+   "label": "C",
+   "recent_loans": 155656,
+   "in_the_money": 982,
+   "share": 0.0063,
+   "segments": {
+    "va_irrrl": {
+     "in_the_money": 268,
+     "of_loans": 38708,
+     "share": 0.0069,
+     "by_year": {
+      "2023": 181,
+      "2024": 64,
+      "2025": 23
+     },
+     "avg_loan_k": 321.5,
+     "sensitivity": {
+      "0.5": 268,
+      "0.75": 129,
+      "1.0": 5
+     },
+     "if_rates_fall": {
+      "0.0": 268,
+      "0.25": 610,
+      "0.5": 1310,
+      "1.0": 6398
+     }
+    },
+    "fha_streamline": {
+     "in_the_money": 273,
+     "of_loans": 48219,
+     "share": 0.0057,
+     "by_year": {
+      "2023": 209,
+      "2024": 44,
+      "2025": 20
+     },
+     "avg_loan_k": 271.2,
+     "sensitivity": {
+      "0.5": 273,
+      "0.75": 208,
+      "1.0": 12
+     },
+     "if_rates_fall": {
+      "0.0": 273,
+      "0.25": 1777,
+      "0.5": 2830,
+      "1.0": 12360
+     }
+    },
+    "conventional_rate_term": {
+     "in_the_money": 441,
+     "of_loans": 68583,
+     "share": 0.0064,
+     "by_year": {
+      "2023": 342,
+      "2024": 45,
+      "2025": 54
+     },
+     "avg_loan_k": 410.7,
+     "sensitivity": {
+      "0.5": 902,
+      "0.75": 441,
+      "1.0": 97
+     },
+     "if_rates_fall": {
+      "0.0": 441,
+      "0.25": 902,
+      "0.5": 4085,
+      "1.0": 17427
+     }
+    }
+   },
+   "stricter_state_share": 0.4633,
+   "capped_state_share": 0.1242,
+   "top_states": [
+    {
+     "state": "FL",
+     "loans": 91,
+     "weekly_hours": 77.0,
+     "cap_24h": 3
+    },
+    {
+     "state": "CA",
+     "loans": 76,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IL",
+     "loans": 59,
+     "weekly_hours": 90.0,
+     "cap_24h": null
+    },
+    {
+     "state": "TX",
+     "loans": 57,
+     "weekly_hours": 74.0,
+     "cap_24h": null
+    },
+    {
+     "state": "GA",
+     "loans": 50,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "VA",
+     "loans": 41,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NC",
+     "loans": 40,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "PA",
+     "loans": 36,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "TN",
+     "loans": 34,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "AL",
+     "loans": 33,
+     "weekly_hours": 72.0,
+     "cap_24h": null
+    },
+    {
+     "state": "OH",
+     "loans": 32,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "MO",
+     "loans": 30,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    }
+   ],
+   "by_state": {
+    "AK": 2,
+    "AL": 33,
+    "AR": 16,
+    "AZ": 19,
+    "CA": 76,
+    "CO": 18,
+    "CT": 6,
+    "DC": 1,
+    "DE": 3,
+    "FL": 91,
+    "GA": 50,
+    "HI": 3,
+    "IA": 19,
+    "ID": 5,
+    "IL": 59,
+    "IN": 23,
+    "KS": 17,
+    "KY": 9,
+    "LA": 13,
+    "MA": 11,
+    "MD": 11,
+    "MI": 27,
+    "MN": 22,
+    "MO": 30,
+    "MS": 4,
+    "NC": 40,
+    "NE": 4,
+    "NH": 1,
+    "NJ": 25,
+    "NM": 6,
+    "NV": 24,
+    "NY": 20,
+    "OH": 32,
+    "OK": 20,
+    "OR": 4,
+    "PA": 36,
+    "SC": 23,
+    "SD": 3,
+    "TN": 34,
+    "TX": 57,
+    "UT": 10,
+    "VA": 41,
+    "VT": 2,
+    "WA": 12,
+    "WI": 16,
+    "WV": 2,
+    "MT": 1,
+    "RI": 1
+   }
+  },
+  "D": {
+   "label": "D",
+   "recent_loans": 185664,
+   "in_the_money": 6360,
+   "share": 0.0343,
+   "segments": {
+    "va_irrrl": {
+     "in_the_money": 1127,
+     "of_loans": 25117,
+     "share": 0.0449,
+     "by_year": {
+      "2023": 577,
+      "2024": 358,
+      "2025": 192
+     },
+     "avg_loan_k": 318.1,
+     "sensitivity": {
+      "0.5": 1127,
+      "0.75": 694,
+      "1.0": 234
+     },
+     "if_rates_fall": {
+      "0.0": 1127,
+      "0.25": 2636,
+      "0.5": 3743,
+      "1.0": 8879
+     }
+    },
+    "fha_streamline": {
+     "in_the_money": 3318,
+     "of_loans": 63029,
+     "share": 0.0526,
+     "by_year": {
+      "2023": 1683,
+      "2024": 1078,
+      "2025": 557
+     },
+     "avg_loan_k": 238.8,
+     "sensitivity": {
+      "0.5": 3318,
+      "0.75": 2389,
+      "1.0": 418
+     },
+     "if_rates_fall": {
+      "0.0": 3318,
+      "0.25": 7378,
+      "0.5": 12853,
+      "1.0": 26017
+     }
+    },
+    "conventional_rate_term": {
+     "in_the_money": 1915,
+     "of_loans": 97023,
+     "share": 0.0197,
+     "by_year": {
+      "2023": 1047,
+      "2024": 368,
+      "2025": 500
+     },
+     "avg_loan_k": 295.0,
+     "sensitivity": {
+      "0.5": 3055,
+      "0.75": 1915,
+      "1.0": 535
+     },
+     "if_rates_fall": {
+      "0.0": 1915,
+      "0.25": 3055,
+      "0.5": 8740,
+      "1.0": 28160
+     }
+    }
+   },
+   "stricter_state_share": 0.5248,
+   "capped_state_share": 0.1022,
+   "top_states": [
+    {
+     "state": "TX",
+     "loans": 795,
+     "weekly_hours": 74.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IL",
+     "loans": 608,
+     "weekly_hours": 90.0,
+     "cap_24h": null
+    },
+    {
+     "state": "FL",
+     "loans": 506,
+     "weekly_hours": 77.0,
+     "cap_24h": 3
+    },
+    {
+     "state": "OH",
+     "loans": 448,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "CA",
+     "loans": 290,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "GA",
+     "loans": 252,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NC",
+     "loans": 241,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "PA",
+     "loans": 211,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IN",
+     "loans": 200,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "AZ",
+     "loans": 182,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "MI",
+     "loans": 153,
+     "weekly_hours": 77.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NJ",
+     "loans": 146,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    }
+   ],
+   "by_state": {
+    "AK": 12,
+    "AL": 134,
+    "AR": 29,
+    "AZ": 182,
+    "CA": 290,
+    "CO": 75,
+    "CT": 55,
+    "DC": 2,
+    "DE": 23,
+    "FL": 506,
+    "GA": 252,
+    "HI": 30,
+    "IA": 26,
+    "ID": 29,
+    "IL": 608,
+    "IN": 200,
+    "KS": 62,
+    "KY": 50,
+    "LA": 71,
+    "MA": 123,
+    "MD": 64,
+    "ME": 21,
+    "MI": 153,
+    "MN": 140,
+    "MO": 107,
+    "MS": 49,
+    "MT": 5,
+    "NC": 241,
+    "ND": 15,
+    "NE": 23,
+    "NH": 34,
+    "NJ": 146,
+    "NM": 64,
+    "NV": 97,
+    "NY": 93,
+    "OH": 448,
+    "OK": 80,
+    "OR": 88,
+    "PA": 211,
+    "RI": 28,
+    "SC": 128,
+    "SD": 6,
+    "TN": 130,
+    "TX": 795,
+    "UT": 13,
+    "VA": 126,
+    "VT": 7,
+    "WA": 85,
+    "WI": 92,
+    "WV": 106,
+    "WY": 6
+   }
+  },
+  "E": {
+   "label": "E",
+   "recent_loans": 171548,
+   "in_the_money": 5248,
+   "share": 0.0306,
+   "segments": {
+    "va_irrrl": {
+     "in_the_money": 577,
+     "of_loans": 17090,
+     "share": 0.0338,
+     "by_year": {
+      "2023": 232,
+      "2024": 223,
+      "2025": 122
+     },
+     "avg_loan_k": 304.9,
+     "sensitivity": {
+      "0.5": 577,
+      "0.75": 395,
+      "1.0": 11
+     },
+     "if_rates_fall": {
+      "0.0": 577,
+      "0.25": 2306,
+      "0.5": 3448,
+      "1.0": 9476
+     }
+    },
+    "fha_streamline": {
+     "in_the_money": 3216,
+     "of_loans": 48489,
+     "share": 0.0663,
+     "by_year": {
+      "2023": 1334,
+      "2024": 1207,
+      "2025": 675
+     },
+     "avg_loan_k": 277.4,
+     "sensitivity": {
+      "0.5": 3216,
+      "0.75": 2040,
+      "1.0": 277
+     },
+     "if_rates_fall": {
+      "0.0": 3216,
+      "0.25": 9425,
+      "0.5": 13117,
+      "1.0": 28279
+     }
+    },
+    "conventional_rate_term": {
+     "in_the_money": 1455,
+     "of_loans": 102673,
+     "share": 0.0142,
+     "by_year": {
+      "2023": 942,
+      "2024": 456,
+      "2025": 57
+     },
+     "avg_loan_k": 366.5,
+     "sensitivity": {
+      "0.5": 2952,
+      "0.75": 1455,
+      "1.0": 377
+     },
+     "if_rates_fall": {
+      "0.0": 1455,
+      "0.25": 2952,
+      "0.5": 9038,
+      "1.0": 34685
+     }
+    }
+   },
+   "stricter_state_share": 0.5608,
+   "capped_state_share": 0.0549,
+   "top_states": [
+    {
+     "state": "TX",
+     "loans": 896,
+     "weekly_hours": 74.0,
+     "cap_24h": null
+    },
+    {
+     "state": "WA",
+     "loans": 373,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "MO",
+     "loans": 337,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NV",
+     "loans": 332,
+     "weekly_hours": 77.0,
+     "cap_24h": null
+    },
+    {
+     "state": "GA",
+     "loans": 247,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IL",
+     "loans": 239,
+     "weekly_hours": 90.0,
+     "cap_24h": null
+    },
+    {
+     "state": "AZ",
+     "loans": 237,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "WI",
+     "loans": 192,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "OR",
+     "loans": 173,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "CA",
+     "loans": 161,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NM",
+     "loans": 150,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "AL",
+     "loans": 142,
+     "weekly_hours": 72.0,
+     "cap_24h": null
+    }
+   ],
+   "by_state": {
+    "AK": 5,
+    "AL": 142,
+    "AR": 18,
+    "AZ": 237,
+    "CA": 161,
+    "CO": 121,
+    "CT": 10,
+    "DE": 25,
+    "FL": 121,
+    "GA": 247,
+    "HI": 7,
+    "IA": 38,
+    "ID": 42,
+    "IL": 239,
+    "IN": 82,
+    "KS": 40,
+    "KY": 3,
+    "LA": 54,
+    "MA": 83,
+    "MD": 50,
+    "ME": 98,
+    "MI": 52,
+    "MN": 19,
+    "MO": 337,
+    "MS": 17,
+    "MT": 15,
+    "NC": 135,
+    "ND": 9,
+    "NE": 21,
+    "NH": 43,
+    "NJ": 4,
+    "NM": 150,
+    "NV": 332,
+    "OH": 34,
+    "OK": 117,
+    "OR": 173,
+    "PA": 141,
+    "RI": 21,
+    "SC": 137,
+    "TN": 23,
+    "TX": 896,
+    "UT": 84,
+    "VA": 54,
+    "VT": 2,
+    "WA": 373,
+    "WI": 192,
+    "WV": 5,
+    "WY": 38,
+    "SD": 1
+   }
+  },
+  "F": {
+   "label": "F",
+   "recent_loans": 199412,
+   "in_the_money": 9612,
+   "share": 0.0482,
+   "segments": {
+    "va_irrrl": {
+     "in_the_money": 2059,
+     "of_loans": 19721,
+     "share": 0.1044,
+     "by_year": {
+      "2023": 1348,
+      "2024": 605,
+      "2025": 106
+     },
+     "avg_loan_k": 348.6,
+     "sensitivity": {
+      "0.5": 2059,
+      "0.75": 602,
+      "1.0": 398
+     },
+     "if_rates_fall": {
+      "0.0": 2059,
+      "0.25": 2747,
+      "0.5": 6637,
+      "1.0": 12900
+     }
+    },
+    "fha_streamline": {
+     "in_the_money": 4574,
+     "of_loans": 50116,
+     "share": 0.0913,
+     "by_year": {
+      "2023": 2899,
+      "2024": 1201,
+      "2025": 474
+     },
+     "avg_loan_k": 264.8,
+     "sensitivity": {
+      "0.5": 4574,
+      "0.75": 3340,
+      "1.0": 695
+     },
+     "if_rates_fall": {
+      "0.0": 4574,
+      "0.25": 12422,
+      "0.5": 15542,
+      "1.0": 32061
+     }
+    },
+    "conventional_rate_term": {
+     "in_the_money": 2979,
+     "of_loans": 127128,
+     "share": 0.0234,
+     "by_year": {
+      "2023": 2043,
+      "2024": 599,
+      "2025": 337
+     },
+     "avg_loan_k": 358.1,
+     "sensitivity": {
+      "0.5": 5162,
+      "0.75": 2979,
+      "1.0": 820
+     },
+     "if_rates_fall": {
+      "0.0": 2979,
+      "0.25": 5162,
+      "0.5": 15325,
+      "1.0": 51093
+     }
+    }
+   },
+   "stricter_state_share": 0.4619,
+   "capped_state_share": 0.0595,
+   "top_states": [
+    {
+     "state": "TX",
+     "loans": 1572,
+     "weekly_hours": 74.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IN",
+     "loans": 661,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "OH",
+     "loans": 645,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "AZ",
+     "loans": 624,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IL",
+     "loans": 548,
+     "weekly_hours": 90.0,
+     "cap_24h": null
+    },
+    {
+     "state": "FL",
+     "loans": 424,
+     "weekly_hours": 77.0,
+     "cap_24h": 3
+    },
+    {
+     "state": "WA",
+     "loans": 405,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NC",
+     "loans": 394,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "GA",
+     "loans": 386,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "WI",
+     "loans": 340,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "MO",
+     "loans": 319,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "AL",
+     "loans": 273,
+     "weekly_hours": 72.0,
+     "cap_24h": null
+    }
+   ],
+   "by_state": {
+    "AK": 5,
+    "AL": 273,
+    "AR": 63,
+    "AZ": 624,
+    "CA": 206,
+    "CO": 249,
+    "CT": 67,
+    "DC": 5,
+    "DE": 21,
+    "FL": 424,
+    "GA": 386,
+    "HI": 9,
+    "IA": 53,
+    "ID": 34,
+    "IL": 548,
+    "IN": 661,
+    "KS": 223,
+    "KY": 65,
+    "LA": 90,
+    "MA": 150,
+    "MD": 110,
+    "ME": 42,
+    "MI": 29,
+    "MN": 260,
+    "MO": 319,
+    "MS": 70,
+    "MT": 10,
+    "NC": 394,
+    "ND": 80,
+    "NE": 46,
+    "NH": 67,
+    "NJ": 60,
+    "NM": 5,
+    "NV": 112,
+    "NY": 99,
+    "OH": 645,
+    "OK": 38,
+    "OR": 98,
+    "PA": 114,
+    "RI": 10,
+    "SC": 211,
+    "SD": 28,
+    "TN": 104,
+    "TX": 1572,
+    "UT": 35,
+    "VA": 103,
+    "VT": 11,
+    "WA": 405,
+    "WI": 340,
+    "WV": 4,
+    "WY": 35
+   }
+  },
+  "G": {
+   "label": "G",
+   "recent_loans": 158179,
+   "in_the_money": 4149,
+   "share": 0.0262,
+   "segments": {
+    "va_irrrl": {
+     "in_the_money": 764,
+     "of_loans": 18619,
+     "share": 0.041,
+     "by_year": {
+      "2023": 504,
+      "2024": 170,
+      "2025": 90
+     },
+     "avg_loan_k": 308.6,
+     "sensitivity": {
+      "0.5": 764,
+      "0.75": 316,
+      "1.0": 169
+     },
+     "if_rates_fall": {
+      "0.0": 764,
+      "0.25": 1155,
+      "0.5": 3077,
+      "1.0": 8785
+     }
+    },
+    "fha_streamline": {
+     "in_the_money": 1831,
+     "of_loans": 28275,
+     "share": 0.0648,
+     "by_year": {
+      "2023": 1144,
+      "2024": 474,
+      "2025": 213
+     },
+     "avg_loan_k": 272.4,
+     "sensitivity": {
+      "0.5": 1831,
+      "0.75": 1148,
+      "1.0": 220
+     },
+     "if_rates_fall": {
+      "0.0": 1831,
+      "0.25": 3911,
+      "0.5": 5718,
+      "1.0": 15261
+     }
+    },
+    "conventional_rate_term": {
+     "in_the_money": 1554,
+     "of_loans": 110374,
+     "share": 0.0141,
+     "by_year": {
+      "2023": 621,
+      "2024": 453,
+      "2025": 480
+     },
+     "avg_loan_k": 438.1,
+     "sensitivity": {
+      "0.5": 3154,
+      "0.75": 1554,
+      "1.0": 782
+     },
+     "if_rates_fall": {
+      "0.0": 1554,
+      "0.25": 3154,
+      "0.5": 7233,
+      "1.0": 29865
+     }
+    }
+   },
+   "stricter_state_share": 0.5763,
+   "capped_state_share": 0.0959,
+   "top_states": [
+    {
+     "state": "TX",
+     "loans": 631,
+     "weekly_hours": 74.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IL",
+     "loans": 591,
+     "weekly_hours": 90.0,
+     "cap_24h": null
+    },
+    {
+     "state": "FL",
+     "loans": 298,
+     "weekly_hours": 77.0,
+     "cap_24h": 3
+    },
+    {
+     "state": "CA",
+     "loans": 194,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "OH",
+     "loans": 176,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NC",
+     "loans": 169,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "GA",
+     "loans": 163,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IN",
+     "loans": 144,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "MA",
+     "loans": 119,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NJ",
+     "loans": 118,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "PA",
+     "loans": 101,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "MI",
+     "loans": 92,
+     "weekly_hours": 77.0,
+     "cap_24h": null
+    }
+   ],
+   "by_state": {
+    "AK": 18,
+    "AL": 48,
+    "AR": 39,
+    "AZ": 78,
+    "CA": 194,
+    "CO": 63,
+    "CT": 48,
+    "DC": 3,
+    "DE": 3,
+    "FL": 298,
+    "GA": 163,
+    "HI": 13,
+    "IA": 38,
+    "ID": 14,
+    "IL": 591,
+    "IN": 144,
+    "KS": 22,
+    "KY": 18,
+    "LA": 23,
+    "MA": 119,
+    "MD": 36,
+    "ME": 6,
+    "MI": 92,
+    "MN": 62,
+    "MO": 33,
+    "MS": 26,
+    "MT": 16,
+    "NC": 169,
+    "ND": 32,
+    "NE": 34,
+    "NH": 16,
+    "NJ": 118,
+    "NM": 24,
+    "NV": 92,
+    "NY": 32,
+    "OH": 176,
+    "OK": 64,
+    "OR": 24,
+    "PA": 101,
+    "RI": 14,
+    "SC": 89,
+    "SD": 14,
+    "TN": 78,
+    "TX": 631,
+    "UT": 16,
+    "VA": 42,
+    "VT": 3,
+    "WA": 72,
+    "WI": 76,
+    "WV": 22,
+    "WY": 2
+   }
+  },
+  "H": {
+   "label": "H",
+   "recent_loans": 142255,
+   "in_the_money": 8777,
+   "share": 0.0617,
+   "segments": {
+    "va_irrrl": {
+     "in_the_money": 927,
+     "of_loans": 17638,
+     "share": 0.0526,
+     "by_year": {
+      "2023": 517,
+      "2024": 331,
+      "2025": 79
+     },
+     "avg_loan_k": 351.5,
+     "sensitivity": {
+      "0.5": 927,
+      "0.75": 386,
+      "1.0": 143
+     },
+     "if_rates_fall": {
+      "0.0": 927,
+      "0.25": 1516,
+      "0.5": 2937,
+      "1.0": 7187
+     }
+    },
+    "fha_streamline": {
+     "in_the_money": 2920,
+     "of_loans": 33280,
+     "share": 0.0877,
+     "by_year": {
+      "2023": 1227,
+      "2024": 1276,
+      "2025": 417
+     },
+     "avg_loan_k": 289.2,
+     "sensitivity": {
+      "0.5": 2920,
+      "0.75": 1581,
+      "1.0": 553
+     },
+     "if_rates_fall": {
+      "0.0": 2920,
+      "0.25": 5512,
+      "0.5": 8331,
+      "1.0": 16894
+     }
+    },
+    "conventional_rate_term": {
+     "in_the_money": 4930,
+     "of_loans": 90098,
+     "share": 0.0547,
+     "by_year": {
+      "2023": 1453,
+      "2024": 1900,
+      "2025": 1577
+     },
+     "avg_loan_k": 530.1,
+     "sensitivity": {
+      "0.5": 7066,
+      "0.75": 4930,
+      "1.0": 3689
+     },
+     "if_rates_fall": {
+      "0.0": 4930,
+      "0.25": 7066,
+      "0.5": 12179,
+      "1.0": 31343
+     }
+    }
+   },
+   "stricter_state_share": 0.4809,
+   "capped_state_share": 0.0786,
+   "top_states": [
+    {
+     "state": "TX",
+     "loans": 1407,
+     "weekly_hours": 74.0,
+     "cap_24h": null
+    },
+    {
+     "state": "WA",
+     "loans": 604,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "AZ",
+     "loans": 574,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "CA",
+     "loans": 544,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "FL",
+     "loans": 537,
+     "weekly_hours": 77.0,
+     "cap_24h": 3
+    },
+    {
+     "state": "TN",
+     "loans": 521,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "CO",
+     "loans": 341,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "PA",
+     "loans": 266,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NJ",
+     "loans": 263,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NH",
+     "loans": 217,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NC",
+     "loans": 202,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "VA",
+     "loans": 190,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    }
+   ],
+   "by_state": {
+    "AK": 8,
+    "AL": 141,
+    "AR": 22,
+    "AZ": 574,
+    "CA": 544,
+    "CO": 341,
+    "CT": 107,
+    "DC": 10,
+    "DE": 14,
+    "FL": 537,
+    "GA": 186,
+    "HI": 54,
+    "IA": 53,
+    "ID": 120,
+    "IL": 92,
+    "IN": 133,
+    "KS": 20,
+    "KY": 25,
+    "LA": 53,
+    "MA": 151,
+    "MD": 113,
+    "ME": 159,
+    "MI": 73,
+    "MN": 58,
+    "MO": 56,
+    "MS": 119,
+    "MT": 44,
+    "NC": 202,
+    "ND": 4,
+    "NE": 114,
+    "NH": 217,
+    "NJ": 263,
+    "NM": 72,
+    "NV": 180,
+    "NY": 92,
+    "OH": 73,
+    "OK": 40,
+    "OR": 161,
+    "PA": 266,
+    "RI": 47,
+    "SC": 189,
+    "SD": 78,
+    "TN": 521,
+    "TX": 1407,
+    "UT": 33,
+    "VA": 190,
+    "VT": 49,
+    "WA": 604,
+    "WI": 133,
+    "WV": 2,
+    "WY": 25,
+    "GU": 1,
+    "NA": 6,
+    "VI": 1
+   }
+  },
+  "I": {
+   "label": "I",
+   "recent_loans": 148977,
+   "in_the_money": 5848,
+   "share": 0.0393,
+   "segments": {
+    "va_irrrl": {
+     "in_the_money": 3092,
+     "of_loans": 70245,
+     "share": 0.044,
+     "by_year": {
+      "2023": 1310,
+      "2024": 958,
+      "2025": 824
+     },
+     "avg_loan_k": 325.4,
+     "sensitivity": {
+      "0.5": 3092,
+      "0.75": 1093,
+      "1.0": 369
+     },
+     "if_rates_fall": {
+      "0.0": 3092,
+      "0.25": 4564,
+      "0.5": 12277,
+      "1.0": 33127
+     }
+    },
+    "fha_streamline": {
+     "in_the_money": 1845,
+     "of_loans": 60151,
+     "share": 0.0307,
+     "by_year": {
+      "2023": 373,
+      "2024": 498,
+      "2025": 974
+     },
+     "avg_loan_k": 259.0,
+     "sensitivity": {
+      "0.5": 1845,
+      "0.75": 624,
+      "1.0": 292
+     },
+     "if_rates_fall": {
+      "0.0": 1845,
+      "0.25": 6486,
+      "0.5": 8914,
+      "1.0": 27811
+     }
+    },
+    "conventional_rate_term": {
+     "in_the_money": 911,
+     "of_loans": 18526,
+     "share": 0.0492,
+     "by_year": {
+      "2023": 141,
+      "2024": 372,
+      "2025": 398
+     },
+     "avg_loan_k": 262.2,
+     "sensitivity": {
+      "0.5": 1520,
+      "0.75": 911,
+      "1.0": 311
+     },
+     "if_rates_fall": {
+      "0.0": 911,
+      "0.25": 1520,
+      "0.5": 3462,
+      "1.0": 7508
+     }
+    }
+   },
+   "stricter_state_share": 0.4677,
+   "capped_state_share": 0.126,
+   "top_states": [
+    {
+     "state": "TX",
+     "loans": 538,
+     "weekly_hours": 74.0,
+     "cap_24h": null
+    },
+    {
+     "state": "FL",
+     "loans": 453,
+     "weekly_hours": 77.0,
+     "cap_24h": 3
+    },
+    {
+     "state": "GA",
+     "loans": 355,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NC",
+     "loans": 346,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "VA",
+     "loans": 261,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "OH",
+     "loans": 228,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IN",
+     "loans": 221,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "PA",
+     "loans": 209,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "CA",
+     "loans": 206,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "SC",
+     "loans": 202,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IL",
+     "loans": 196,
+     "weekly_hours": 90.0,
+     "cap_24h": null
+    },
+    {
+     "state": "MD",
+     "loans": 167,
+     "weekly_hours": 84.0,
+     "cap_24h": 3
+    }
+   ],
+   "by_state": {
+    "AL": 156,
+    "AR": 66,
+    "AZ": 112,
+    "CA": 206,
+    "CO": 71,
+    "CT": 62,
+    "DC": 4,
+    "DE": 23,
+    "FL": 453,
+    "GA": 355,
+    "HI": 7,
+    "IA": 56,
+    "ID": 23,
+    "IL": 196,
+    "IN": 221,
+    "KS": 60,
+    "KY": 157,
+    "LA": 93,
+    "MA": 42,
+    "MD": 167,
+    "ME": 19,
+    "MI": 118,
+    "MN": 76,
+    "MO": 160,
+    "MS": 52,
+    "MT": 23,
+    "NC": 346,
+    "ND": 14,
+    "NE": 34,
+    "NH": 31,
+    "NJ": 103,
+    "NM": 54,
+    "NV": 71,
+    "NY": 121,
+    "OH": 228,
+    "OK": 117,
+    "OR": 63,
+    "PA": 209,
+    "RI": 17,
+    "SC": 202,
+    "SD": 15,
+    "TN": 166,
+    "TX": 538,
+    "UT": 49,
+    "VA": 261,
+    "WA": 74,
+    "WI": 91,
+    "WV": 36,
+    "WY": 19,
+    "VT": 7,
+    "AK": 4
+   }
+  },
+  "J": {
+   "label": "J",
+   "recent_loans": 117798,
+   "in_the_money": 4753,
+   "share": 0.0403,
+   "segments": {
+    "va_irrrl": {
+     "in_the_money": 1344,
+     "of_loans": 25834,
+     "share": 0.052,
+     "by_year": {
+      "2023": 694,
+      "2024": 405,
+      "2025": 245
+     },
+     "avg_loan_k": 322.2,
+     "sensitivity": {
+      "0.5": 1344,
+      "0.75": 307,
+      "1.0": 213
+     },
+     "if_rates_fall": {
+      "0.0": 1344,
+      "0.25": 1672,
+      "0.5": 4781,
+      "1.0": 12565
+     }
+    },
+    "fha_streamline": {
+     "in_the_money": 745,
+     "of_loans": 29032,
+     "share": 0.0257,
+     "by_year": {
+      "2023": 512,
+      "2024": 183,
+      "2025": 50
+     },
+     "avg_loan_k": 239.8,
+     "sensitivity": {
+      "0.5": 745,
+      "0.75": 622,
+      "1.0": 33
+     },
+     "if_rates_fall": {
+      "0.0": 745,
+      "0.25": 3519,
+      "0.5": 4011,
+      "1.0": 12692
+     }
+    },
+    "conventional_rate_term": {
+     "in_the_money": 2664,
+     "of_loans": 61266,
+     "share": 0.0435,
+     "by_year": {
+      "2023": 1247,
+      "2024": 781,
+      "2025": 636
+     },
+     "avg_loan_k": 372.7,
+     "sensitivity": {
+      "0.5": 3951,
+      "0.75": 2664,
+      "1.0": 1045
+     },
+     "if_rates_fall": {
+      "0.0": 2664,
+      "0.25": 3951,
+      "0.5": 9503,
+      "1.0": 25281
+     }
+    }
+   },
+   "stricter_state_share": 0.5068,
+   "capped_state_share": 0.1298,
+   "top_states": [
+    {
+     "state": "FL",
+     "loans": 453,
+     "weekly_hours": 77.0,
+     "cap_24h": 3
+    },
+    {
+     "state": "TX",
+     "loans": 447,
+     "weekly_hours": 74.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IL",
+     "loans": 307,
+     "weekly_hours": 90.0,
+     "cap_24h": null
+    },
+    {
+     "state": "IN",
+     "loans": 299,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    },
+    {
+     "state": "OH",
+     "loans": 245,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "CA",
+     "loans": 231,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "MI",
+     "loans": 214,
+     "weekly_hours": 77.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NC",
+     "loans": 189,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "PA",
+     "loans": 137,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "VA",
+     "loans": 135,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "NY",
+     "loans": 133,
+     "weekly_hours": 91.0,
+     "cap_24h": null
+    },
+    {
+     "state": "WA",
+     "loans": 128,
+     "weekly_hours": 84.0,
+     "cap_24h": null
+    }
+   ],
+   "by_state": {
+    "AK": 95,
+    "AL": 66,
+    "AR": 37,
+    "AZ": 77,
+    "CA": 231,
+    "CO": 74,
+    "CT": 51,
+    "DC": 6,
+    "DE": 28,
+    "FL": 453,
+    "GA": 126,
+    "HI": 8,
+    "IA": 14,
+    "ID": 14,
+    "IL": 307,
+    "IN": 299,
+    "KS": 30,
+    "KY": 36,
+    "LA": 117,
+    "MA": 62,
+    "MD": 107,
+    "ME": 29,
+    "MI": 214,
+    "MN": 50,
+    "MO": 96,
+    "MS": 70,
+    "MT": 2,
+    "NC": 189,
+    "NE": 14,
+    "NH": 12,
+    "NJ": 89,
+    "NM": 11,
+    "NV": 31,
+    "NY": 133,
+    "OH": 245,
+    "OK": 57,
+    "OR": 99,
+    "PA": 137,
+    "RI": 8,
+    "SC": 85,
+    "SD": 8,
+    "TN": 72,
+    "TX": 447,
+    "UT": 42,
+    "VA": 135,
+    "VT": 3,
+    "WA": 128,
+    "WI": 83,
+    "WV": 17,
+    "WY": 7,
+    "ND": 2
+   }
+  }
+ }
+}

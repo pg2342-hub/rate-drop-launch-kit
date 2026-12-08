@@ -27,6 +27,7 @@ def size_all():
         tot = defaultdict(int)          # (year, loan_type) -> loans
         hit = defaultdict(int)          # (seg, year, state) -> loans in the money
         sens = defaultdict(int)         # (seg, gap) -> loans
+        drop = defaultdict(int)         # (seg, market drop) -> loans in the money if rates fell that much
         by_state_all = defaultdict(int)
         amount = defaultdict(float)
         for r in market.loans_by_bucket(leis={lei}):
@@ -43,6 +44,9 @@ def size_all():
             for g in rules["sensitivity_gaps"]:
                 if gap >= g - 1e-9:
                     sens[(seg, g)] += n
+            for d in rules["rate_drops"]:
+                if gap + d >= rules["segments"][seg]["min_gap"] - 1e-9:
+                    drop[(seg, d)] += n
             if gap >= rules["segments"][seg]["min_gap"] - 1e-9:
                 hit[(seg, y, r["state"])] += n
                 by_state_all[r["state"]] += n
@@ -59,14 +63,16 @@ def size_all():
                 "by_year": by_year,
                 "avg_loan_k": round(amount[seg] / n, 1) if n else 0,
                 "sensitivity": {str(g): sens[(seg, g)] for g in rules["sensitivity_gaps"]},
+                "if_rates_fall": {str(d): drop[(seg, d)] for d in rules["rate_drops"]},
             }
         itm = sum(by_state_all.values())
         # call-rule exposure
         stricter = {s: v for s, v in by_state_all.items() if s in windows.rules()["states"]}
         capped = {s: v for s, v in by_state_all.items() if windows.cap_24h(s)}
         top_states = sorted(by_state_all.items(), key=lambda kv: -kv[1])[:12]
-        out[lei] = {
-            "label": labels[lei], "lei": lei, "hmda_name": l["name"],
+        # keyed by letter; names and LEIs stay in data/lenders_resolved.json
+        out[labels[lei]] = {
+            "label": labels[lei],
             "recent_loans": recent, "in_the_money": itm,
             "share": round(itm / recent, 4) if recent else 0,
             "segments": segs,

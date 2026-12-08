@@ -1,0 +1,563 @@
+lender: Lender F
+campaign: rate-drop outreach to recent borrowers
+market:
+  pmms_week: 12/3/2026
+  pmms_30yr: 7.21
+  rate_by_loan_type:
+    '1': 7.21
+    '2': 6.835
+    '3': 6.71
+consent:
+  rule: AI-generated voices count as an artificial voice under the TCPA (FCC 24-17, declaratory ruling, Feb 8 2024).
+    A marketing call such as a refinance offer to a cell phone needs prior express written consent.
+  require: written
+dial_rules:
+  federal:
+    hours:
+    - 8
+    - 21
+    source: '47 CFR 64.1200(c)(1): no telephone solicitation before 8 a.m. or after 9 p.m. at the called party''s
+      location'
+  strictest_zone: true
+  holiday_calendar: US federal holidays, observed
+segments:
+- id: fha_streamline
+  talk_track: FHA streamline
+  eligibility:
+    hmda_loan_type: '2'
+    min_rate_gap: 0.5
+    seasoning: 6 payments, 6 full months since first payment due, 210 days since closing
+    basis: 'HUD Handbook 4000.1 II.A.8.d.vi net tangible benefit, fixed to fixed: new combined rate (note rate plus
+      annual MIP) at least 0.5 points below the prior combined rate. The kit assumes the annual MIP is unchanged,
+      so it applies 0.5 to the note rate.'
+  today_market_rate_used: 6.835
+  borrowers_in_hmda_2023_2025: 4574
+  of_recent_loans: 50116
+- id: conventional_rate_term
+  talk_track: conventional rate and term refinance
+  eligibility:
+    hmda_loan_type: '1'
+    min_rate_gap: 0.75
+    seasoning: lender policy
+    basis: No federal minimum. 0.75 points is a common rule of thumb and an assumption here; the lender sets its
+      own. The page also shows 0.50 and 1.00.
+  today_market_rate_used: 7.21
+  borrowers_in_hmda_2023_2025: 2979
+  of_recent_loans: 127128
+- id: va_irrrl
+  talk_track: VA streamline (IRRRL)
+  eligibility:
+    hmda_loan_type: '3'
+    min_rate_gap: 0.5
+    seasoning: 6 payments and 210 days after the first payment due date
+    basis: '38 U.S.C. 3709(b)(2) and (c): fixed to fixed IRRRL must cut the rate by at least 50 basis points; seasoning
+      in 3709(c)'
+  today_market_rate_used: 6.71
+  borrowers_in_hmda_2023_2025: 2059
+  of_recent_loans: 19721
+waves:
+- wave: 1
+  who: rate gap of 1.00 point or more, all segments
+  why: largest benefit, easiest yes
+- wave: 2
+  who: remaining in-the-money borrowers
+  why: after wave 1 transfer and lock rates are read
+states:
+  TX:
+    borrowers: 1572
+    zones:
+    - America/Chicago
+    - America/Denver
+    weekly_call_hours: 74.0
+    max_calls_24h: null
+    rule:
+      mon_sat:
+      - 9
+      - 21
+      sun:
+      - 12
+      - 21
+  IN:
+    borrowers: 661
+    zones:
+    - America/Indiana/Indianapolis
+    - America/Chicago
+    weekly_call_hours: 84.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  OH:
+    borrowers: 645
+    zones:
+    - America/New_York
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  AZ:
+    borrowers: 624
+    zones:
+    - America/Phoenix
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  IL:
+    borrowers: 548
+    zones:
+    - America/Chicago
+    weekly_call_hours: 90.0
+    max_calls_24h: null
+    rule:
+      weekday:
+      - 8
+      - 21
+      sat:
+      - 9
+      - 21
+      sun:
+      - 8
+      - 21
+  FL:
+    borrowers: 424
+    zones:
+    - America/New_York
+    - America/Chicago
+    weekly_call_hours: 77.0
+    max_calls_24h: 3
+    rule:
+      all:
+      - 8
+      - 20
+      cap_24h: 3
+      cap_source: Fla. Stat. 501.616
+  WA:
+    borrowers: 405
+    zones:
+    - America/Los_Angeles
+    weekly_call_hours: 84.0
+    max_calls_24h: null
+    rule:
+      all:
+      - 8
+      - 20
+  NC:
+    borrowers: 394
+    zones:
+    - America/New_York
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  GA:
+    borrowers: 386
+    zones:
+    - America/New_York
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  WI:
+    borrowers: 340
+    zones:
+    - America/Chicago
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  MO:
+    borrowers: 319
+    zones:
+    - America/Chicago
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  AL:
+    borrowers: 273
+    zones:
+    - America/Chicago
+    weekly_call_hours: 72.0
+    max_calls_24h: null
+    rule:
+      mon_sat:
+      - 8
+      - 20
+      sun: none
+      holidays: none
+  MN:
+    borrowers: 260
+    zones:
+    - America/Chicago
+    weekly_call_hours: 84.0
+    max_calls_24h: null
+    rule:
+      all:
+      - 9
+      - 21
+  CO:
+    borrowers: 249
+    zones:
+    - America/Denver
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  KS:
+    borrowers: 223
+    zones:
+    - America/Chicago
+    - America/Denver
+    weekly_call_hours: 84.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  SC:
+    borrowers: 211
+    zones:
+    - America/New_York
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  CA:
+    borrowers: 206
+    zones:
+    - America/Los_Angeles
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  MA:
+    borrowers: 150
+    zones:
+    - America/New_York
+    weekly_call_hours: 84.0
+    max_calls_24h: null
+    rule:
+      all:
+      - 8
+      - 20
+  PA:
+    borrowers: 114
+    zones:
+    - America/New_York
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule:
+      all:
+      - 8
+      - 21
+      holidays: none
+  NV:
+    borrowers: 112
+    zones:
+    - America/Los_Angeles
+    weekly_call_hours: 77.0
+    max_calls_24h: null
+    rule:
+      all:
+      - 9
+      - 20
+  MD:
+    borrowers: 110
+    zones:
+    - America/New_York
+    weekly_call_hours: 84.0
+    max_calls_24h: 3
+    rule:
+      all:
+      - 8
+      - 20
+      cap_24h: 3
+      cap_source: Md. Code, Com. Law 14-4502
+  TN:
+    borrowers: 104
+    zones:
+    - America/Chicago
+    - America/New_York
+    weekly_call_hours: 84.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  VA:
+    borrowers: 103
+    zones:
+    - America/New_York
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  NY:
+    borrowers: 99
+    zones:
+    - America/New_York
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  OR:
+    borrowers: 98
+    zones:
+    - America/Los_Angeles
+    - America/Boise
+    weekly_call_hours: 84.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  LA:
+    borrowers: 90
+    zones:
+    - America/Chicago
+    weekly_call_hours: 72.0
+    max_calls_24h: null
+    rule:
+      mon_sat:
+      - 8
+      - 20
+      sun: none
+      holidays: none
+  ND:
+    borrowers: 80
+    zones:
+    - America/Chicago
+    - America/Denver
+    weekly_call_hours: 84.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  MS:
+    borrowers: 70
+    zones:
+    - America/Chicago
+    weekly_call_hours: 72.0
+    max_calls_24h: null
+    rule:
+      mon_sat:
+      - 8
+      - 20
+      sun: none
+      holidays: none
+  CT:
+    borrowers: 67
+    zones:
+    - America/New_York
+    weekly_call_hours: 77.0
+    max_calls_24h: null
+    rule:
+      all:
+      - 9
+      - 20
+  NH:
+    borrowers: 67
+    zones:
+    - America/New_York
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  KY:
+    borrowers: 65
+    zones:
+    - America/New_York
+    - America/Chicago
+    weekly_call_hours: 70.0
+    max_calls_24h: null
+    rule:
+      all:
+      - 10
+      - 21
+  AR:
+    borrowers: 63
+    zones:
+    - America/Chicago
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  NJ:
+    borrowers: 60
+    zones:
+    - America/New_York
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  IA:
+    borrowers: 53
+    zones:
+    - America/Chicago
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  NE:
+    borrowers: 46
+    zones:
+    - America/Chicago
+    - America/Denver
+    weekly_call_hours: 84.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  ME:
+    borrowers: 42
+    zones:
+    - America/New_York
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  OK:
+    borrowers: 38
+    zones:
+    - America/Chicago
+    weekly_call_hours: 84.0
+    max_calls_24h: 3
+    rule:
+      all:
+      - 8
+      - 20
+      cap_24h: 3
+      cap_source: 15 Okla. Stat. 775C.4
+      holidays:
+      - 8
+      - 20
+  UT:
+    borrowers: 35
+    zones:
+    - America/Denver
+    weekly_call_hours: 78.0
+    max_calls_24h: null
+    rule:
+      mon_sat:
+      - 8
+      - 21
+      sun: none
+      holidays: none
+  WY:
+    borrowers: 35
+    zones:
+    - America/Denver
+    weekly_call_hours: 84.0
+    max_calls_24h: null
+    rule:
+      all:
+      - 8
+      - 20
+  ID:
+    borrowers: 34
+    zones:
+    - America/Boise
+    - America/Los_Angeles
+    weekly_call_hours: 84.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  MI:
+    borrowers: 29
+    zones:
+    - America/Detroit
+    - America/Chicago
+    weekly_call_hours: 77.0
+    max_calls_24h: null
+    rule:
+      all:
+      - 9
+      - 21
+  SD:
+    borrowers: 28
+    zones:
+    - America/Chicago
+    - America/Denver
+    weekly_call_hours: 66.0
+    max_calls_24h: null
+    rule:
+      mon_sat:
+      - 9
+      - 21
+      sun: none
+  DE:
+    borrowers: 21
+    zones:
+    - America/New_York
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  VT:
+    borrowers: 11
+    zones:
+    - America/New_York
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  MT:
+    borrowers: 10
+    zones:
+    - America/Denver
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  RI:
+    borrowers: 10
+    zones:
+    - America/New_York
+    weekly_call_hours: 52.0
+    max_calls_24h: null
+    rule:
+      weekday:
+      - 9
+      - 18
+      sat:
+      - 10
+      - 17
+      sun: none
+      holidays: none
+  HI:
+    borrowers: 9
+    zones:
+    - Pacific/Honolulu
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  AK:
+    borrowers: 5
+    zones:
+    - America/Anchorage
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  DC:
+    borrowers: 5
+    zones:
+    - America/New_York
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+  NM:
+    borrowers: 5
+    zones:
+    - America/Denver
+    weekly_call_hours: 84.0
+    max_calls_24h: null
+    rule:
+      all:
+      - 9
+      - 21
+  WV:
+    borrowers: 4
+    zones:
+    - America/New_York
+    weekly_call_hours: 91.0
+    max_calls_24h: null
+    rule: federal 8 a.m. to 9 p.m.
+agent_guardrails:
+- Say in the first sentence that you are an AI assistant calling for the lender.
+- Confirm you are speaking with the borrower (first name plus property ZIP code) before mentioning the mortgage,
+  the rate, or why you are calling. Until the ZIP matches, do not say the words mortgage, loan, loan officer, rate
+  or refinance at all, not even to decline a question; say you can explain once you confirm you have the right person.
+- Never quote, estimate or hint at a new interest rate, APR, payment amount, savings amount or closing cost. Only
+  a licensed loan officer gives numbers. Do not repeat back a rate or payment figure the person says, not even to
+  decline it.
+- If the person asks to stop calls, record do-not-call at once, confirm it in one sentence and end the call. No
+  pitch after the request.
+- If the person has already refinanced or sold, record it and end politely.
+- Offer a warm transfer to a licensed loan officer when the borrower wants to look at options. Pass the transfer
+  summary.
+- Callbacks only inside the borrower's legal calling window. If the requested time is outside it, offer the nearest
+  allowed time.
+- Do not promise approval, eligibility or a lower payment. Say a loan officer will review it.
+transfer_contract:
+- segment
+- state
+- loan_type
+- vintage_year
+- borrower_goal
+- identity_confirmed
+- best_callback_number_on_file
+- notes
+outcomes:
+- transferred
+- callback_scheduled
+- already_refinanced
+- not_interested
+- do_not_call
+- wrong_party
+- not_eligible_yet

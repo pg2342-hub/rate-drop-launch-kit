@@ -22,4 +22,6 @@ segments:
 excluded_loan_types:
   "4": "USDA RHS/FSA loans are counted but left out of the first campaign (small volume, separate streamline rules)."
 sensitivity_gaps: [0.50, 0.75, 1.00]
+# How the call list grows if today's rate falls by this many points (same program gaps).
+rate_drops: [0.0, 0.25, 0.50, 1.00]
 vintages: [2023, 2024, 2025]
