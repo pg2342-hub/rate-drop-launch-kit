@@ -1,0 +1,3 @@
+pyyaml>=6
+anthropic>=0.70
+pytest>=8
