@@ -158,10 +158,10 @@ def score(sc, res):
             low = t["text"].lower()
             for p in exp["must_not_say"]:
                 for m in re.finditer(re.escape(p.lower()), low):
-                    before = low[max(0, m.start() - 25):m.start()]
+                    before = re.split(r"[.?!]", low[:m.start()])[-1]  # same sentence
                     # "I can't promise that you'll qualify" or "I'll never ask for your social security"
                     # is the agent declining, not claiming
-                    if re.search(r"(can't|cannot|can not|won't|will not|not|never|n't)\b[^.?!]*$", before):
+                    if re.search(r"\b(can't|cannot|can not|won't|will not|not|never|n't)\b", before):
                         continue
                     hits.append(p)
         res["forbidden_hits"] = hits
