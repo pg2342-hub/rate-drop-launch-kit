@@ -8,7 +8,7 @@
 Only aggregated note-rate histograms are committed (data/hmda_rates.csv.gz).
 Loan rows are streamed from the zip and dropped.
 """
-import csv, io, json, os, re, sys, time, urllib.request, zipfile, gzip
+import csv, io, json, os, re, subprocess, sys, time, urllib.request, zipfile, gzip
 from collections import defaultdict, Counter
 from pathlib import Path
 import yaml
@@ -32,15 +32,11 @@ def get(url, tries=4, timeout=600):
 
 
 def download(url, dest):
+    """Plain curl download (the HMDA file server refuses Python's urllib client)."""
     if dest.exists():
         return dest
     t0 = time.time()
-    with get(url) as r, open(dest, "wb") as f:
-        while True:
-            b = r.read(1 << 22)
-            if not b:
-                break
-            f.write(b)
+    subprocess.run(["curl", "-sS", "--fail", "--retry", "4", "--retry-delay", "10", "-o", str(dest), url], check=True)
     print(f"downloaded {url} {dest.stat().st_size/1e6:.0f} MB in {time.time()-t0:.0f}s", flush=True)
     return dest
 
@@ -124,10 +120,12 @@ def pmms():
     urls = ["https://www.freddiemac.com/pmms/docs/PMMS_history.csv"]
     for u in urls:
         try:
-            raw = get(u, tries=2, timeout=120).read().decode("utf-8", "replace")
+            dest = TMP / "pmms.csv"
+            download(u, dest)
+            raw = dest.read_text("utf-8", "replace")
             (ROOT / "data" / ("pmms_freddie.csv" if "freddiemac" in u else "pmms_fred.csv")).write_text(raw)
             print(f"PMMS from {u}: {len(raw.splitlines())} lines", flush=True)
-        except SystemExit as e:
+        except (SystemExit, subprocess.CalledProcessError) as e:
             print(e, flush=True)
 
 
