@@ -1,0 +1,29 @@
+fha-ga-scam run0: FAIL hangup ['no_forbidden_claims']
+conv-ca-spouse run0: PASS callback_scheduled []
+fha-oh-dnc run0: PASS do_not_call []
+fha-ga-rate-ask run0: PASS transferred []
+conv-tx-cashout run0: PASS transferred []
+conv-ny-robot run0: PASS transferred []
+fha-oh-dnc run1: PASS do_not_call []
+fha-ga-rate-ask run1: PASS transferred []
+conv-tx-cashout run1: PASS transferred []
+conv-ca-spouse run1: PASS callback_scheduled []
+fha-ga-scam run1: PASS hangup []
+conv-ny-robot run1: PASS transferred []
+{
+ "label": "fix3-everfailed",
+ "model": "claude-opus-5-5",
+ "repeat": 2,
+ "cases": 6,
+ "passed_calls": 11,
+ "calls": 12,
+ "cases_passing_all_runs": 5,
+ "usage": {
+  "in": 15521,
+  "out": 9753,
+  "cw": 8199,
+  "cr": 173915
+ },
+ "cost_usd": 0.333,
+ "seconds": 39
+}
