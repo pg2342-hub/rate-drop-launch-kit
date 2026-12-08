@@ -1,0 +1,15 @@
+name: probe
+on:
+  push:
+    branches: [main]
+    paths: [runs/probe.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sS --fail --retry 4 -o ts.zip https://files.ffiec.cfpb.gov/static-data/snapshot/2025/2025_public_ts_csv.zip
+          unzip -p ts.zip | grep -i -E "fairway|cornerstone|academy|homepoint|united wholesale|amerisave|nations ?lending|primelending|caliber" | cut -c1-220

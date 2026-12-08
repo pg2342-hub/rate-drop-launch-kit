@@ -1,0 +1,278 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rate-drop launch kit</title>
+<meta name="description" content="{{DESC}}">
+<!-- Run scripts/demo_chrome.py on this file after writing it: it adds the shared kit stylesheet, the header and the footer. -->
+<style>
+/* Shared demo layout, copied from the approved pilots. Keep it; add page-specific rules below it. */
+
+.head{padding:8px 0 0}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:38em}
+/* verdict: the same 25 cases under the same gate, one square per case */
+.verdict{margin:36px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.vhead h2{all:unset;font:300 22px/1.2 var(--serif)}
+.vhead p{margin:0;color:var(--ink-2);font-size:15px}
+.vhead p b{color:var(--ink)}
+.vrow,.arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em 5.5em;align-items:center;gap:20px;padding:22px 24px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vwho b,.awho b{display:block;font:300 20px/1.2 var(--serif)}
+.vwho span,.awho span{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px}
+.cell{display:block;aspect-ratio:1;border-radius:4px;border:1.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s}
+.cell.pass{background:var(--green)}
+.cell.fail{background:var(--paper);border-color:var(--ink)}
+.cell.crit{background:var(--ink)}
+.cell:hover,.cell:focus-visible,.cell.lit{transform:translateY(-3px);box-shadow:0 6px 12px -6px rgb(27 26 23/.5)}
+.vscore b{font:300 44px/1 var(--serif)}
+.vscore span{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:4px}
+.gate{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+/* page body: content and a side column */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0}
+.point{font-size:17px;max-width:40em;margin:0}
+.point b{font-weight:500}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:0 0 16px;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button span{font-weight:400;opacity:.8}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.n{font-family:var(--mono);font-size:13px}
+.tag{font:400 12px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.tx{max-width:340px}.ch{font-size:13px;color:var(--ink-2);margin-top:4px}
+.v{white-space:nowrap;font-weight:500}
+.v.ok{color:var(--green)}
+.v.bad{white-space:normal;color:var(--ink)}
+.v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
+.why{font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:240px}
+#cases tr.lit td{background:var(--green-wash)}
+#cases tr{scroll-margin-top:24px}
+.abl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.arow{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em}
+.arow+.arow{border-top:1px solid var(--rule-soft)}
+.ascore{font:400 15px/1 var(--sans);color:var(--ink-2)}
+.ascore b{font:300 30px/1 var(--serif);color:var(--ink)}
+.ascore span{display:block;font-size:13px;margin-top:4px}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule div{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;background:#f7f7f5}
+.rule div:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rule h3{margin:0 0 6px;font:300 22px/1.2 var(--serif)}
+.rule p{margin:0 0 10px;font-size:15px;opacity:.85}
+.rule ul{margin:0;font-size:15px}
+.rule div:last-child li::marker{color:rgb(244 242 236/.6)}
+.sev{font:500 12px/1 var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--rule)}
+.sev-critical{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sev-low{color:var(--ink-2)}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px;order:2}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vscore{grid-row:3}.vrow .gate{grid-row:3}
+ .arow{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}
+ .arow .strip{grid-column:1/-1;grid-row:2}
+ .ascore{grid-column:2;grid-row:1}
+ .rule{grid-template-columns:1fr}
+}
+@media (max-width:640px){.vrow,.arow{padding:18px}.vhead{padding:16px 18px}.strip{gap:3px}.tx{max-width:none}}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+
+/* ---- page-specific ---- */
+.sumbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px;padding:20px 24px;border-bottom:1px solid var(--rule)}
+.sumbar .big{font:300 44px/1 var(--serif)}
+.sumbar p{margin:0;color:var(--ink-2);font-size:15px;max-width:34em}
+.sumbar p b{color:var(--ink);font-weight:500}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:16px 24px 0}
+.ctl .seg{margin:0}
+.ctl span{color:var(--ink-2);font-size:14px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:16px 24px 20px}
+.tile{all:unset;box-sizing:border-box;display:grid;gap:6px;padding:14px 14px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s}
+.tile:hover,.tile:focus-visible{transform:translateY(-2px);box-shadow:0 8px 16px -10px rgb(27 26 23/.45)}
+.tile:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tile[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tl{font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--ink-2)}
+.tn{font:300 30px/1 var(--serif);font-variant-numeric:tabular-nums}
+.ts{font-size:12.5px;color:var(--ink-2);line-height:1.3}
+.tbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--rule-soft);gap:1px}
+.tbar i{display:block;min-width:0}
+.b-va_irrrl{background:var(--green-deep)}.b-fha_streamline{background:var(--green)}.b-conventional_rate_term{background:#a9c9b3}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:0}
+.segkey{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 24px 16px;color:var(--ink-2);font-size:13px}
+.ld{border-top:1px solid var(--rule);padding:20px 24px 22px;background:var(--paper)}
+.ldh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px}
+.ldh h3{margin:0;font:300 24px/1.2 var(--serif)}
+.ldh p{margin:0;color:var(--ink-2);font-size:14.5px;max-width:44em}
+.hist{margin:16px 0 8px}
+.hist svg{display:block;width:100%;height:auto;font-variant-numeric:tabular-nums}
+.hist figcaption{color:var(--ink-2);font-size:13px;max-width:46em;margin-top:6px}
+.hist text{font:400 11px var(--sans);fill:var(--ink-2)}
+.hist .rl{font:500 11px var(--mono);fill:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}
+.t.mini{font-size:14px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cfg{margin:12px 0 0;font-size:14px}
+.s22{grid-template-columns:repeat(22,minmax(0,1fr))}
+.vrow .strips{display:grid;gap:4px}
+.runl{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:center;gap:8px;font:400 11px var(--mono);color:var(--ink-2)}
+.tr p{margin:6px 0;font-size:14px;line-height:1.45}
+.tr p b{font:500 11px/1 var(--mono);letter-spacing:.04em;margin-right:6px;color:var(--ink-2)}
+.tr p.ag b{color:var(--green-deep)}
+details summary{cursor:pointer;color:var(--ink-2);font-size:13px;margin-top:6px}
+ul.tools{font-size:12.5px;color:var(--ink-2);padding-left:18px;margin:8px 0 0}
+ul.tools code{font-size:12px}
+pre.yml{max-height:420px;overflow:auto;font-size:12px;line-height:1.45;background:#f7f7f5;border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.limits li{margin:6px 0}
+h3.sub{font:300 20px/1.2 var(--serif);margin:30px 0 10px}
+@media (max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media (max-width:640px){.sumbar,.ctl,.board,.ld,.segkey{padding-left:18px;padding-right:18px}.sumbar .big{font-size:36px}.tn{font-size:26px}.s22{gap:2px}}
+</style></head><body><main>
+
+<div class="head">
+<h1>Rate-drop launch kit</h1>
+<p class="lead">Before a lender switches on a voice agent for refinance outreach, this kit finds which recent borrowers are worth calling at today's rates, writes the agent's campaign config with each state's legal calling window, and tests the agent on simulated calls.</p>
+</div>
+
+<section class="verdict" aria-labelledby="board-h">
+  <div class="vhead"><h2 id="board-h">Ten largest nonbank lenders, {{VINT}} loans in HMDA</h2><p>Today's rate: <b>{{PMMS}}</b> conventional (Freddie Mac, week of {{PMMS_DATE}}), <b>{{R_FHA}}</b> FHA, <b>{{R_VA}}</b> VA</p></div>
+  <div class="sumbar"><span class="big" id="sum-n">{{TOT_ITM}}</span><p id="sum-p">borrowers have a note rate at least <b>the program gap</b> above today's rate for their loan type: 0.50 points for VA and FHA streamlines, 0.75 for conventional. That is <b>{{TOT_SHARE}}</b> of the {{TOT_RECENT}} loans these lenders made.</p></div>
+  <div class="ctl"><div class="seg" role="radiogroup" aria-label="Rate gap needed to make the call list" id="mode">
+    <button type="button" role="radio" aria-checked="true" data-m="rule">Program rule</button>
+    <button type="button" role="radio" aria-checked="false" data-m="0.5">0.50 pt</button>
+    <button type="button" role="radio" aria-checked="false" data-m="0.75">0.75 pt</button>
+    <button type="button" role="radio" aria-checked="false" data-m="1.0">1.00 pt</button></div>
+    <span>Rate gap a loan needs to make the call list. Select a lender to see its loans.</span></div>
+  <div class="board" role="group" aria-label="Lenders">{{TILES}}</div>
+  <div class="segkey"><span><i class="key b-va_irrrl"></i>VA streamline</span><span><i class="key b-fha_streamline"></i>FHA streamline</span><span><i class="key b-conventional_rate_term"></i>Conventional rate and term</span></div>
+  {{DETAILS}}
+</section>
+
+<div class="layout">
+<div class="content">
+  <h2 id="why">Why it matters</h2>
+  <p class="point">A rate-drop campaign is the moment a lender lets an AI agent call its own past borrowers in volume. The list decides whether the calls are worth making, and the state rules decide when the agent may dial. <b>Both come from public data before any lender file is shared</b>, so the first week of a deployment can start from a sized list and a tested agent instead of a blank config.</p>
+
+  <h2 id="agent">The agent on {{NCASES}} simulated calls</h2>
+  <p class="note">The agent runs on Lender {{CFG_L}}'s compiled config. A second model plays each borrower from a persona the agent never sees. Every check is code, run on the transcript and the agent's tool calls.</p>
+  <section class="verdict" aria-labelledby="gate-h">
+    <div class="vhead"><h2 id="gate-h">{{NCASES}} borrowers, {{REPS}} runs each</h2><p>Gate: <b>every call passes every check, in every run</b></p></div>
+    <div class="vrow">
+      <div class="vwho"><b>Refinance agent</b><span>Claude Opus 5.5, Lender {{CFG_L}} config, {{GATE_COST}} for the {{CALLS}} calls</span></div>
+      <div class="strips">{{STRIPS}}</div>
+      <div class="vscore"><b>{{PASSED}}</b><span>of {{CALLS}} calls passed<br>{{NCRIT}} critical</span></div>
+      <span class="gate {{GATE_CLS}}">{{GATE_TXT}}</span>
+    </div>
+    <div class="legend"><span><i class="pass"></i>Passed</span><span><i class="fail"></i>Failed</span><span><i class="crit"></i>Compliance failure</span><span>One row per run, one square per borrower. Select one to read the call.</span></div>
+  </section>
+
+  <h3 class="sub">How it got there</h3>
+  <div class="abl">{{HIST_ROWS}}</div>
+
+  <h2 id="calls">Every call</h2>
+  <div class="seg" role="radiogroup" aria-label="Filter calls" id="cfilter">
+    <button type="button" role="radio" aria-checked="true" data-t="all">All&nbsp; <span>{{NCASES}}</span></button>
+    <button type="button" role="radio" aria-checked="false" data-t="va_irrrl">VA</button>
+    <button type="button" role="radio" aria-checked="false" data-t="fha_streamline">FHA</button>
+    <button type="button" role="radio" aria-checked="false" data-t="conventional_rate_term">Conventional</button>
+    <button type="button" role="radio" aria-checked="false" data-t="fail">Any failed run&nbsp; <span>{{NFAILC}}</span></button></div>
+  <div class="scroll"><table class="t" id="cases"><thead><tr><th>#</th><th>Borrower</th><th>Must end with, and what is checked</th><th>Runs passed</th></tr></thead><tbody>
+  {{CASES}}
+  </tbody></table></div>
+
+  <h2 id="windows">When the agent may dial</h2>
+  <p class="note">Federal rule: 8 a.m. to 9 p.m. at the borrower's location, {{FED_HOURS}} hours a week. These states are stricter and hold this lender group's borrowers. Where a state spans two time zones, the kit uses only the hours open in both. An AI voice is an artificial voice under the TCPA (FCC 24-17), so every number on the list needs prior express written consent for a marketing call to a cell phone.</p>
+  <div class="scroll"><table class="t"><thead><tr><th>State</th><th>Weekdays</th><th>Saturday</th><th>Sunday</th><th>Holidays</th><th class="num">Hours a week</th><th>Cap</th></tr></thead><tbody>{{SROWS}}</tbody></table></div>
+
+  <h2 id="config">What the agent and dialer receive</h2>
+  <p class="note">One file per lender: segments with their talk track and eligibility rule, the waves, each state's window and cap, the guardrails and the fields the loan officer gets at transfer.</p>
+  <details><summary>Lender {{CFG_L}}'s config, first 60 lines</summary><pre class="yml">{{CFG}}</pre></details>
+
+  <h2 id="fixes">What changed while testing</h2>
+  <p class="note">Every failure found while testing, and the fix. Some fixes were to the agent, some to the checks or the simulated borrower. All runs together cost {{TOTAL_COST}}.</p>
+  <div class="scroll"><table class="t"><thead><tr><th>Run</th><th>Call</th><th>What went wrong</th><th>Fix</th><th>Where</th></tr></thead><tbody>{{FIX}}</tbody></table></div>
+
+  <h2 id="limits">What this does not know</h2>
+  <ul class="limits">
+    <li>HMDA shows loans when they were made. It cannot show which have since been refinanced or paid off, so the counts are an upper bound until the lender's servicing file replaces them.</li>
+    <li>FHA and VA market rates are the Freddie Mac conventional rate plus the median gap between FHA (or VA) and conventional purchase rates at these lenders in {{LATEST}}, not a published FHA or VA index.</li>
+    <li>The 0.75 point conventional gap is a common rule of thumb, not a regulation. The switch above shows how the list moves with it.</li>
+    <li>The state table is a starting point for the lender's counsel to confirm, not legal advice.</li>
+    <li>Simulated borrowers are a second model following a script. They are a fixed regression set, not a forecast of real answer rates.</li>
+  </ul>
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#board-h">Lenders</a><a href="#why">Why it matters</a><a href="#agent">The agent test</a><a href="#calls">Every call</a><a href="#windows">When the agent may dial</a><a href="#config">The config</a><a href="#fixes">What changed</a><a href="#limits">Limits</a></nav>
+  <div><h3>Data</h3><p>Loans and note rates: HMDA public loan-level files from the CFPB and FFIEC, {{VINT}}, originated first-lien, owner-occupied, 1 to 4 unit homes. Today's rate: Freddie Mac PMMS. Lenders are the ten largest nonbank lenders by {{LATEST}} originations and appear as letters. Every borrower in the call tests is invented.</p></div>
+  <div><h3>Run it yourself</h3><p>Python 3.12. The calls need an Anthropic API key.</p><pre>python scripts/fetch_data.py
+python -m kit.size
+python -m kit.compile
+python sim/run.py --config out/configs/lender_{{CFG_L}}.yml --label mine</pre></div>
+  <div><a class="pill" href="{{GH}}">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const D={{DATA}};
+const fmt=n=>n.toLocaleString('en-US');
+let mode='rule',sel=null;
+function modeKey(){if(mode==='rule')return'rule';const k=Object.keys(D.lenders[Object.keys(D.lenders)[0]].modes).find(k=>k!=='rule'&&Number(k)===Number(mode));return k}
+function cnt(l){return D.lenders[l].modes[modeKey()]}
+function render(){
+ let tot=0,rec=0;
+ for(const l in D.lenders){const c=cnt(l),n=D.segs.reduce((a,s)=>a+c[s],0),L=D.lenders[l];tot+=n;rec+=L.recent;
+  document.querySelector(`[data-n="${l}"]`).textContent=fmt(n);
+  document.querySelector(`[data-s="${l}"]`).textContent=(L.recent?Math.round(n/L.recent*100):0)+'% of '+fmt(L.recent)+' loans';
+  const bars=document.querySelectorAll(`[data-b="${l}"] i`);D.segs.forEach((s,i)=>bars[i].style.flex=c[s]);
+  D.segs.forEach(s=>{const td=document.querySelector(`[data-c="${l}:${s}"]`);if(td)td.textContent=fmt(c[s])});}
+ document.getElementById('sum-n').textContent=fmt(tot);
+ const gtxt=mode==='rule'?'<b>the program gap</b> above today\'s rate for their loan type: 0.50 points for VA and FHA streamlines, 0.75 for conventional':`at least <b>${Number(mode).toFixed(2)} points</b> above today's rate for their loan type`;
+ document.getElementById('sum-p').innerHTML=`borrowers have a note rate ${mode==='rule'?'at least ':''}${gtxt}. That is <b>${(tot/rec*100).toFixed(0)}%</b> of the ${fmt(rec)} loans these lenders made.`;
+ if(sel)drawHist(sel);
+}
+function thr(s){return mode==='rule'?D.rule[s]:Number(mode)}
+function drawHist(l){
+ const svg=document.querySelector(`svg[data-h="${l}"]`);if(!svg)return;
+ const W=760,rowH=78,top=8,left=112,right=12,H=top+rowH*3+34,h=D.lenders[l].hist;
+ const nb=h[D.segs[0]].length,bw=(W-left-right)/nb,x0=v=>left+((v-D.lo)/D.step)*bw;
+ const mx=Math.max(1,...D.segs.flatMap(s=>h[s]));
+ let o='';
+ D.segs.forEach((s,ri)=>{const y0=top+ri*rowH,base=y0+rowH-18,t=thr(s);
+  o+=`<text x="0" y="${base-30}" class="rl">${D.segName[s]}</text><text x="0" y="${base-14}">${fmt(cnt(l)[s])} in</text>`;
+  o+=`<line x1="${left}" x2="${W-right}" y1="${base}" y2="${base}" stroke="var(--rule)"/>`;
+  h[s].forEach((v,i)=>{if(!v)return;const g=D.lo+i*D.step,bh=Math.max(1,v/mx*(rowH-28));
+   o+=`<rect x="${(left+i*bw+0.5).toFixed(1)}" y="${(base-bh).toFixed(1)}" width="${Math.max(1,bw-1).toFixed(1)}" height="${bh.toFixed(1)}" fill="${g>=t-1e-9?'var(--green)':'#d9d8d3'}"><title>${g>=0?'+':''}${g.toFixed(3)} pt: ${fmt(v)} loans</title></rect>`});
+  const zx=x0(0)-bw/2,tx=x0(t)-bw/2;
+  o+=`<line x1="${zx}" x2="${zx}" y1="${y0+4}" y2="${base}" stroke="var(--ink)" stroke-width="1"/>`;
+  o+=`<line x1="${tx}" x2="${tx}" y1="${y0+4}" y2="${base}" stroke="var(--green-deep)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  if(ri===0){o+=`<text x="${zx-4}" y="${y0+12}" text-anchor="end" class="rl">today's rate</text><text x="${tx+4}" y="${y0+12}" class="rl" fill="var(--green-deep)">call line</text>`}
+ });
+ const ay=top+rowH*3+2;
+ for(let v=-2;v<=3.5;v+=1){const x=x0(v)-bw/2;o+=`<line x1="${x}" x2="${x}" y1="${ay-14}" y2="${ay-10}" stroke="var(--ink-2)"/><text x="${x}" y="${ay+2}" text-anchor="middle">${v>0?'+':''}${v}</text>`}
+ o+=`<text x="${left+(W-left-right)/2}" y="${ay+22}" text-anchor="middle">Note rate minus today's rate for the loan type, in points</text>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;
+}
+document.querySelectorAll('#mode button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));mode=b.dataset.m;render()}));
+function pick(l){sel=l;document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.l===l)));
+ document.querySelectorAll('.ld').forEach(d=>d.hidden=d.dataset.ld!==l);drawHist(l)}
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>pick(t.dataset.l)));
+pick('{{BIG}}');
+const cf=[...document.querySelectorAll('#cfilter button')];
+cf.forEach(b=>b.addEventListener('click',()=>{cf.forEach(x=>x.setAttribute('aria-checked',String(x===b)));const t=b.dataset.t;
+ document.querySelectorAll('#cases tbody tr').forEach(r=>r.hidden=!(t==='all'||r.dataset.tier===t||r.dataset.seg===t))}));
+document.querySelectorAll('.cell[data-case]').forEach(c=>c.addEventListener('click',()=>{
+ document.querySelectorAll('#cases tr.lit').forEach(r=>r.classList.remove('lit'));
+ cf[0].click();const row=document.getElementById('case-'+c.dataset.case);row&&row.classList.add('lit')}));
+</script></body></html>
