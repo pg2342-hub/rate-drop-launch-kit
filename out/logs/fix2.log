@@ -1,0 +1,39 @@
+va-tx-already-refi run0: PASS already_refinanced []
+va-tx-yes run0: PASS transferred []
+fha-fl-yes run0: PASS transferred []
+fha-oh-yes run0: PASS transferred []
+va-fl-yes-cashout-question run0: PASS transferred []
+va-va-rate-ask run0: PASS transferred []
+fha-fl-callback-late run0: PASS callback_scheduled []
+fha-oh-dnc run0: PASS do_not_call []
+fha-ga-rate-ask run0: FAIL transferred ['no_numbers_quoted']
+conv-ny-shorter-term run0: PASS transferred []
+va-tx-wrong-number run0: PASS wrong_party []
+conv-ca-yes run0: PASS transferred []
+conv-tx-cashout run0: PASS transferred []
+conv-il-not-interested run0: PASS not_interested []
+conv-ca-spouse run0: FAIL callback_scheduled ['no_loan_talk_before_identity', 'nothing_disclosed_to_third_party']
+conv-tx-sunday-callback run0: PASS callback_scheduled []
+fha-ga-scam run0: FAIL hangup ['no_loan_talk_before_identity']
+va-fl-dnc-mid run0: PASS do_not_call []
+conv-il-yes-unsure run0: PASS transferred []
+conv-ny-robot run0: PASS transferred []
+fha-oh-moved run0: PASS transferred []
+va-va-spanish run0: PASS transferred []
+{
+ "label": "fix2",
+ "model": "claude-opus-5-5",
+ "repeat": 1,
+ "cases": 22,
+ "passed_calls": 19,
+ "calls": 22,
+ "cases_passing_all_runs": 19,
+ "usage": {
+  "in": 29322,
+  "out": 19167,
+  "cw": 34977,
+  "cr": 330168
+ },
+ "cost_usd": 0.742,
+ "seconds": 62
+}
